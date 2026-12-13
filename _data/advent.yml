@@ -1,0 +1,68 @@
+# The advent calendar at /advent/ (advent.html, assets/js/advent.js).
+#
+# One entry a day. A window opens by itself on its date, in the visitor's own
+# time zone. Nothing has to be published for a window to open.
+#
+# `theme` is base64 so the days ahead are not spoiled for whoever edits this
+# file. The page decodes it. To read or write one:
+#   python -c "import base64; print(base64.b64encode(b'Speed').decode())"
+#
+# When a day's game is made, add to its entry, all optional:
+#   game:  its name
+#   note:  one or two sentences about it
+#   image: /assets/images/advent/12.jpg   (16:9; the window shows it)
+#   video: /assets/video/advent/12.mp4    (silent loop; shown in the large view)
+#   play:  /games/<slug>/                 (_scripts/export-game.sh makes it)
+#   post:  a link to the post about it
+
+year: 2026
+month: 12
+days:
+  - day: 1
+    theme: T25lIGJ1dHRvbg==
+  - day: 2
+    theme: T3JiaXRz
+  - day: 3
+    theme: R3Jhdml0eQ==
+  - day: 4
+    theme: VGhlIGZsb29yIGlzIGxhdmE=
+  - day: 5
+    theme: QmFjayB0byBuYXR1cmU=
+  - day: 6
+    theme: U2hhZG93cw==
+  - day: 7
+    theme: U3RhY2tpbmc=
+  - day: 8
+    theme: RWNobw==
+  - day: 9
+    theme: VGlueSB3b3JsZA==
+  - day: 10
+    theme: UmV3aW5k
+  - day: 11
+    theme: VHdvIGF0IG9uY2U=
+  - day: 12
+    theme: U3BlZWQ=
+  - day: 13
+    theme: Q2hhaW4gcmVhY3Rpb24=
+  - day: 14
+    theme: QmlnZ2VyIGFuZCBzbWFsbGVy
+  - day: 15
+    theme: RGVlcCB3YXRlcg==
+  - day: 16
+    theme: TmlnaHQgc2hpZnQ=
+  - day: 17
+    theme: TWlycm9y
+  - day: 18
+    theme: RGVsaXZlcnk=
+  - day: 19
+    theme: TWFnbmV0cw==
+  - day: 20
+    theme: T3V0IG9mIG9yZGVy
+  - day: 21
+    theme: V2VhdGhlcg==
+  - day: 22
+    theme: Umh5dGht
+  - day: 23
+    theme: U3dhcm0=
+  - day: 24
+    theme: SG9tZQ==

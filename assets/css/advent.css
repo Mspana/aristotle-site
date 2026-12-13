@@ -1,0 +1,182 @@
+/* The advent calendar only (advent.html). A house at night: each window has
+   two shutters that swing open on its day. */
+
+.advent {
+  --night: #0b1219; --dusk: #24303f;
+  --brick: #57302a; --brick-dark: #43231f; --mortar: rgba(0,0,0,.2);
+  --stone: #cbbfa8; --stone-dark: #958a76;
+  --shutter: #2e5546; --shutter-dark: #234438;
+  --snow: #e9eef5; --glow: #ffc978;
+  --cols: 6; --win: 128px; --gap-x: 58px; --gap-y: 34px;
+  position: relative; min-height: 100vh; overflow: hidden;
+  display: flex; flex-direction: column;
+  background: linear-gradient(180deg, var(--night) 0, #131e29 46%, var(--dusk) 100%);
+  -webkit-font-smoothing: antialiased;
+}
+.advent a { color: inherit; text-decoration: none; }
+.advent :focus-visible { outline: 2px solid var(--glow); outline-offset: 4px; border-radius: 3px; }
+.advent .sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+
+.advent .top {
+  position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: center;
+  padding: 22px 32px; font-size: 15px; color: var(--cream-muted);
+}
+.advent .top a { display: flex; align-items: center; gap: 10px; }
+.advent .top a:hover { color: var(--cream); }
+.advent .top svg { width: 24px; height: 24px; }
+
+.advent .head { position: relative; z-index: 2; text-align: center; padding: 26px 24px 0; }
+.advent .head h1 {
+  font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700;
+  font-size: clamp(30px, 4.4vw, 54px); line-height: 1.12; letter-spacing: -.015em; color: var(--cream);
+  text-wrap: balance;
+}
+.advent .head p { margin-top: 14px; font-size: 18px; color: var(--cream-muted); text-wrap: balance; }
+
+/* ---- the house ----------------------------------------------------------- */
+.street { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; margin-top: 74px; position: relative; }
+.house { position: relative; width: calc(var(--cols) * (var(--win) + var(--gap-x)) + 60px); max-width: 100vw; z-index: 1; }
+
+.roof { position: relative; height: 150px; margin: 0 -26px; }
+.roof .slates { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.roof .tiles { fill: #262c36; }
+.roof .snow { fill: var(--snow); }
+.chimney { position: absolute; right: 19%; top: -44px; width: 50px; height: 100px; background: var(--brick-dark); }
+.chimney::before { content: ""; position: absolute; left: -6px; right: -6px; top: 0; height: 12px; background: #331a17; }
+.chimney::after { content: ""; position: absolute; left: -8px; right: -8px; top: -9px; height: 13px; border-radius: 9px 9px 4px 4px; background: var(--snow); }
+
+.eave { height: 14px; margin: 0 -18px; background: linear-gradient(180deg, var(--stone) 0 45%, var(--stone-dark)); position: relative; z-index: 1; box-shadow: 0 10px 16px rgba(0,0,0,.35); }
+
+.wall {
+  position: relative; padding: 40px 30px 0;
+  background-color: var(--brick);
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,.28), transparent 9%, transparent 91%, rgba(0,0,0,.28)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='24'%3E%3Crect width='60' height='24' fill='%2357302a'/%3E%3Cg fill='%235e352e'%3E%3Crect x='1' y='1' width='28' height='10'/%3E%3Crect x='46' y='13' width='13' height='10'/%3E%3Crect x='0' y='13' width='14' height='10'/%3E%3C/g%3E%3Cg fill='%23532d27'%3E%3Crect x='31' y='1' width='28' height='10'/%3E%3C/g%3E%3Crect x='16' y='13' width='28' height='10' fill='%235a322b'/%3E%3C/svg%3E");
+}
+
+.windows {
+  list-style: none; display: grid; justify-content: center;
+  grid-template-columns: repeat(var(--cols), var(--win)); column-gap: var(--gap-x); row-gap: var(--gap-y);
+}
+.win { position: relative; width: var(--win); height: calc(var(--win) * 1.16); }
+.win button {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; cursor: pointer; perspective: 620px; -webkit-tap-highlight-color: transparent;
+}
+/* the stone frame, and the sill with its snow */
+.win .frame { position: absolute; inset: -7px -7px -5px; border-radius: 4px 4px 0 0; background: var(--stone); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.win .sill { position: absolute; left: -13px; right: -13px; bottom: -13px; height: 9px; background: var(--stone-dark); }
+.win .sill::before { content: ""; position: absolute; left: 1px; right: 1px; top: -6px; height: 8px; border-radius: 8px 10px 3px 3px; background: var(--snow); }
+.win .room { position: absolute; inset: 0; overflow: hidden; background: #170f0e; box-shadow: inset 0 0 0 2px #2a1a16; }
+.win .room canvas, .win .room img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0; transition: opacity .5s .15s; }
+.win .room::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 16px rgba(20,8,4,.6), inset 0 0 0 2px #2a1a16; }
+.win.open .room canvas, .win.open .room img { opacity: 1; }
+.win .halo { position: absolute; inset: -46px; border-radius: 50%; opacity: 0; transition: opacity .9s; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,196,110,.5), rgba(255,180,90,0)); }
+.win.open .halo { opacity: .5; }
+
+/* the two shutters. Each holds half of the day's number */
+.leaf-l, .leaf-r {
+  position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; backface-visibility: visible;
+  background: repeating-linear-gradient(180deg, transparent 0 9px, rgba(0,0,0,.2) 9px 10px, rgba(255,255,255,.07) 10px 11px), var(--shutter);
+  box-shadow: inset 0 0 0 4px var(--shutter-dark), inset 0 0 0 5px rgba(255,255,255,.06);
+  transition: transform 1s cubic-bezier(.3,.05,.2,1), filter 1s;
+}
+.leaf-l { left: 0; transform-origin: 0 50%; }
+.leaf-r { right: 0; transform-origin: 100% 50%; }
+.leaf-l b, .leaf-r b {
+  position: absolute; top: 50%; width: var(--win); text-align: center; transform: translateY(-53%);
+  font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: calc(var(--win) * .42); line-height: 1;
+  font-variant-numeric: lining-nums; color: var(--cream); text-shadow: 0 1px 2px rgba(0,0,0,.35);
+}
+.leaf-l b { left: 0; } .leaf-r b { right: 0; }
+.win.open .leaf-l { transform: rotateY(-114deg); filter: brightness(.82); }
+.win.open .leaf-r { transform: rotateY(114deg); filter: brightness(.82); }
+.win.open .leaf-l b, .win.open .leaf-r b { opacity: 0; transition: opacity .2s .25s; }
+
+/* the number of an open window, and its theme */
+.win .plate {
+  position: absolute; left: 50%; top: -9px; transform: translate(-50%,-50%); z-index: 2; min-width: 27px; padding: 0 7px;
+  font-size: 13px; line-height: 21px; font-weight: 600; text-align: center; color: var(--bg-dark); background: var(--snow); border-radius: 3px;
+  opacity: 0; transition: opacity .3s;
+}
+.win.open .plate { opacity: 1; }
+.win .theme {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 22px 7px 7px; font-size: 13.5px; line-height: 1.22; font-weight: 600; text-align: center;
+  color: #fff; background: linear-gradient(180deg, transparent, rgba(20,8,6,.82)); opacity: 0; transition: opacity .4s .5s; text-wrap: balance;
+}
+.win.open .theme { opacity: 1; }
+.win.open button:hover .room { filter: brightness(1.1); }
+
+/* today: light through the gap between the shutters */
+.win.today:not(.open) .halo { opacity: .9; animation: adv-breathe 3.2s ease-in-out infinite; }
+.win.today:not(.open) .room { background: var(--glow); }
+.win.today:not(.open) .leaf-l { transform: rotateY(-13deg); }
+.win.today:not(.open) .leaf-r { transform: rotateY(13deg); }
+.win.today:not(.open) button:hover .leaf-l { transform: rotateY(-30deg); }
+.win.today:not(.open) button:hover .leaf-r { transform: rotateY(30deg); }
+@keyframes adv-breathe { 50% { opacity: .5; } }
+
+/* a day that has not come yet */
+.win.shut button { cursor: default; }
+.win.knock .leaf-l { animation: adv-knock-l .42s; }
+.win.knock .leaf-r { animation: adv-knock-r .42s; }
+@keyframes adv-knock-l { 25%, 70% { transform: rotateY(-6deg); } 45% { transform: none; } }
+@keyframes adv-knock-r { 25%, 70% { transform: rotateY(6deg); } 45% { transform: none; } }
+
+/* ---- the ground floor: the door is the download link --------------------- */
+.ground { display: flex; align-items: flex-end; justify-content: center; gap: clamp(26px, 9vw, 150px); margin: 62px -30px 0; padding: 26px 20px 0; border-top: 12px solid var(--stone-dark); background: rgba(0,0,0,.16); }
+.door { display: flex; flex-direction: column; align-items: center; }
+.door .sign { font-size: 15px; font-weight: 600; color: var(--bg-dark) !important; background: var(--cream); border-radius: 4px; padding: 9px 18px; margin-bottom: 14px; transition: background .15s; }
+.door:hover .sign { background: #fffdf7; }
+.door .leaf { position: relative; display: flex; flex-direction: column; gap: 10px; width: 92px; height: 142px; padding: 12px; background: #7c2a22; box-shadow: 0 0 0 8px var(--stone), 0 0 46px rgba(255,190,100,.28); }
+.door .leaf b { flex: 1; box-shadow: inset 0 0 0 2px rgba(0,0,0,.28), inset 2px 2px 0 2px rgba(255,255,255,.07); }
+.door .leaf i { position: absolute; left: 50%; top: 38px; width: 40px; height: 40px; margin-left: -20px; border-radius: 50%; border: 9px solid #2f5d40; box-shadow: 0 0 0 1px #24482f, inset 0 0 0 1px #24482f; background: none; }
+.door .leaf i::after { content: ""; position: absolute; left: 50%; bottom: -12px; width: 14px; height: 9px; margin-left: -7px; background: #d8a441; clip-path: polygon(0 0, 50% 40%, 100% 0, 100% 100%, 50% 60%, 0 100%); }
+.lamp { position: relative; width: 8px; height: 150px; background: #171a1f; border-radius: 3px; }
+.lamp i { position: absolute; left: 50%; top: -26px; width: 26px; height: 32px; margin-left: -13px; background: var(--glow); clip-path: polygon(14% 18%, 50% 0, 86% 18%, 74% 100%, 26% 100%); }
+.lamp::before { content: ""; position: absolute; left: 50%; top: -100px; width: 190px; height: 190px; margin-left: -95px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,201,120,.42), transparent); }
+.pavement { width: 100%; height: 74px; background: linear-gradient(180deg, #dfe6ef, #a9b7c8); z-index: 2; }
+
+.say { position: fixed; left: 50%; bottom: 26px; z-index: 6; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; font-size: 15px; color: var(--cream); background: #14100e; border: 1px solid #3b3835; border-radius: 8px; padding: 10px 18px; white-space: nowrap; }
+.say.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---- one day, large ------------------------------------------------------- */
+.day { margin: auto; width: min(860px, calc(100vw - 32px)); max-height: calc(100vh - 32px); border: 0; border-radius: 12px; background: #171210; color: var(--cream); overflow: auto; }
+.day::backdrop { background: rgba(6,9,13,.8); }
+.day[open] { animation: adv-in .32s cubic-bezier(.2,.7,.2,1); }
+@keyframes adv-in { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.day-view { position: relative; aspect-ratio: 16 / 9; background: #0d0a09; }
+.day-view > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
+.day-text { padding: 26px 30px 30px; min-height: 148px; }
+.day-date { font-size: 14px; color: var(--text-secondary); }
+.day-text h2 { font-family: 'Libre Baskerville', Georgia, serif; font-size: clamp(26px, 4vw, 36px); line-height: 1.2; margin-top: 4px; }
+.day-game { margin-top: 18px; font-size: 18px; font-weight: 600; }
+.day-note { margin-top: 5px; font-size: 16.5px; color: var(--cream-muted); max-width: 62ch; }
+.day-links { margin-top: 20px; display: flex; gap: 20px; align-items: center; font-size: 15px; }
+.day-links .go { background: var(--cream); color: var(--bg-dark); font-weight: 600; padding: 11px 24px; border-radius: 7px; }
+.day-links .go:hover { background: #fffdf7; }
+.day-links a:not(.go) { color: var(--cream-muted); text-decoration: underline; text-underline-offset: 3px; }
+.day-text p:empty { display: none; }
+.day-nav { position: absolute; top: 14px; right: 14px; display: flex; gap: 8px; }
+.day-nav button { width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(13,10,9,.66); color: var(--cream); cursor: pointer; display: grid; place-items: center; }
+.day-nav button:hover { background: rgba(13,10,9,.92); }
+.day-nav button:disabled { opacity: .35; cursor: default; }
+.day-nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- smaller screens: a narrower, taller house --------------------------- */
+@media (max-width: 1230px) { .advent { --cols: 4; } }
+@media (max-width: 740px) {
+  .advent { --cols: 3; --win: min(25vw, 128px); --gap-x: 6.4vw; --gap-y: 32px; }
+  .advent .top { padding: 18px 20px; }
+  .advent .head { padding-top: 12px; } .advent .head p { font-size: 16.5px; }
+  .house { width: 100vw; } .roof { height: 92px; margin: 0; } .eave { margin: 0; }
+  .wall { padding: 36px 8px 0; } .ground { margin-inline: -8px; }
+  .chimney { width: 36px; height: 80px; top: -30px; }
+  .win .theme { font-size: 12px; padding: 18px 4px 6px; }
+  .day-view { aspect-ratio: 4 / 3; } .day-text { padding: 20px 20px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .advent *, .day[open] { animation: none !important; transition: none !important; }
+}

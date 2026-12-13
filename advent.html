@@ -1,0 +1,80 @@
+---
+layout: default
+title: Advent Calendar of Games - Aristotle
+description: "A new theme every day until Christmas Eve, and a game made in a day. Made in Aristotle."
+og_image: /assets/images/advent/og.jpg
+permalink: /advent/
+extra_css:
+  - /assets/css/advent.css
+extra_js:
+  - /assets/js/advent-scenes.js
+  - /assets/js/advent.js
+---
+{%- comment -%}
+  The advent calendar (12/12/2026). A house at night with 24 shuttered windows.
+  A window opens on its date and shows a small animation of that day's theme, or
+  the game made for it. Content: _data/advent.yml. The windows are built by
+  assets/js/advent.js; the animations are in assets/js/advent-scenes.js.
+{%- endcomment -%}
+{% include mark-symbol.html %}
+
+<div class="advent" id="advent">
+  <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+
+  <nav class="top">
+    <a href="{{ '/' | relative_url }}"><svg aria-hidden="true"><use href="#mark"/></svg><span>Aristotle</span></a>
+    <a href="{{ '/blog' | relative_url }}">Blog</a>
+  </nav>
+
+  <header class="head">
+    <h1>An advent calendar of games</h1>
+    <p>A new theme every day. A game made in a day.</p>
+  </header>
+
+  <main class="street">
+    <div class="house">
+      <div class="roof" aria-hidden="true">
+        <div class="chimney"><i></i></div>
+        <svg class="slates" viewBox="0 0 1000 170" preserveAspectRatio="none">
+          <path class="tiles" d="M95 14H905L1000 170H0Z"/>
+          <path class="snow" d="M88 0H912C922 0 928 10 934 22L962 70C952 82 938 60 924 66C906 74 902 96 884 90C866 84 858 58 838 62C816 66 812 88 790 84C764 80 758 54 732 58C706 62 700 78 676 74C650 70 642 50 616 54C590 58 588 92 562 88C538 84 530 56 504 58C478 60 474 80 448 78C420 76 414 52 388 56C362 60 358 86 332 82C306 78 300 56 276 60C250 64 246 92 222 86C200 80 194 60 172 64C150 68 146 84 128 80C108 76 100 64 84 72C70 78 54 84 38 70L66 22C72 10 78 0 88 0Z"/>
+        </svg>
+      </div>
+      <div class="eave" aria-hidden="true"></div>
+      <div class="wall">
+        <ol class="windows" id="windows"></ol>
+        <div class="ground">
+          <div class="lamp" aria-hidden="true"><i></i></div>
+          <a class="door" href="{{ '/download' | relative_url }}">
+            <span class="sign">Download Aristotle</span>
+            <span class="leaf" aria-hidden="true"><b></b><b></b><i></i></span>
+          </a>
+          <div class="lamp" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="pavement" aria-hidden="true"></div>
+  </main>
+
+  <p class="say" id="say" role="status" aria-live="polite"></p>
+
+  <dialog class="day" id="day" aria-labelledby="day-theme">
+    <div class="day-view" id="day-view"></div>
+    <div class="day-text">
+      <p class="day-date" id="day-date"></p>
+      <h2 id="day-theme"></h2>
+      <p class="day-game" id="day-game"></p>
+      <p class="day-note" id="day-note"></p>
+      <p class="day-links" id="day-links"></p>
+    </div>
+    <div class="day-nav">
+      <button type="button" id="day-prev" aria-label="Day before"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3.5 6 9l5.5 5.5"/></svg></button>
+      <button type="button" id="day-next" aria-label="Day after"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg></button>
+      <button type="button" id="day-close" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14"/></svg></button>
+    </div>
+  </dialog>
+
+  <noscript><p class="say on">The calendar needs JavaScript.</p></noscript>
+</div>
+
+<script type="application/json" id="advent-data">{{ site.data.advent | jsonify }}</script>
