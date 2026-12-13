@@ -142,23 +142,30 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cream); outline
 
 	/* Skip the intro, and the picture freezes for some seconds while the game
 	   makes its graphics. The ride's clock runs on, and the game gives up on the
-	   leaderboard, so a good time would be lost. The game asks the leaderboard
-	   for a ride number when a ride starts: if the first ride starts with a
-	   freeze, press the game's own Restart key when it is over. */
-	var send = window.fetch, opened = 0;
+	   leaderboard, often before it has even asked for a ride number, so a good
+	   time would be lost. When a ride starts with a freeze, press the game's own
+	   Restart key as soon as the picture moves again. This stops for good at the
+	   first ride that starts well. */
+	var send = window.fetch, opened = 0, skipped = 0;
 	window.fetch = function (address) {
 		if (!opened && /\/v1\/runs$/.test(address)) opened = performance.now();
 		return send.apply(this, arguments);
 	};
+	window.addEventListener("keydown", function (event) {
+		if (event.code === "Space" && !skipped && document.body.classList.contains("playing")) skipped = performance.now();
+	}, true);
 	function watchFirstRide() {
-		var last = performance.now(), thawed = 0, good = 0;
+		var last = performance.now(), good = 0, froze = false, tries = 0;
 		requestAnimationFrame(function look() {
-			var now = performance.now(), gap = now - last; last = now;
-			if (gap > 1000) thawed = now;
-			good = gap < 250 ? good + 1 : 0;
-			if (opened && good >= 4 && thawed > opened - 700)
-				return ["keydown", "keyup"].forEach(function (type) { $("canvas").dispatchEvent(new KeyboardEvent(type, { code: "KeyR", key: "r", bubbles: true })); });
-			if (!opened || now - opened < 3000) requestAnimationFrame(look);
+			var before = last, now = last = performance.now();
+			good = now - before < 250 ? good + 1 : 0;
+			if (now - before > 1000) froze = froze || before < (opened || skipped) + 500;
+			if (opened && now - opened > 700 && !froze && good > 10) return;
+			if (froze && good >= 4 && tries < 3) {
+				tries++; froze = false; opened = 0; skipped = now;
+				["keydown", "keyup"].forEach(function (type) { $("canvas").dispatchEvent(new KeyboardEvent(type, { code: "KeyR", key: "r", bubbles: true })); });
+			}
+			requestAnimationFrame(look);
 		});
 	}
 
