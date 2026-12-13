@@ -41,6 +41,7 @@ extra_js:
         <a href="#pricing">Pricing</a>
         <a href="#questions">Questions</a>
         <a href="{{ '/blog' | relative_url }}">Blog</a>
+        <a href="{{ '/advent/' | relative_url }}">Advent calendar</a>
       </nav>
       <a class="bar-dl" href="{{ '/download' | relative_url }}">Download</a>
     </div>
@@ -121,8 +122,19 @@ extra_js:
 
 <section class="latest" id="latest">
   <h2>Latest</h2>
+  {%- comment -%}
+    The advent calendar takes the first of the three places in December 2026.
+    When it is over: remove this card and its link in the top bar, and set the
+    limit below back to 3.
+  {%- endcomment %}
   <div class="news">
-    {%- for post in site.posts limit: 3 %}
+    <a class="news-card" href="{{ '/advent/' | relative_url }}">
+      <div class="thumb"><img src="{{ '/assets/images/advent/og.jpg' | relative_url }}" alt="" loading="lazy"></div>
+      <time datetime="2026-12">December 1 to 24</time>
+      <div class="t">An advent calendar of games</div>
+      <div class="d">A new theme every day. A game made in a day.</div>
+    </a>
+    {%- for post in site.posts limit: 2 %}
     {%- assign thumb = home.thumbnails[post.url] %}
     <a class="news-card" href="{{ post.url | relative_url }}">
       <div class="thumb">

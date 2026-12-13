@@ -42,6 +42,10 @@ days:
     theme: VHdvIGF0IG9uY2U=
   - day: 12
     theme: U3BlZWQ=
+    game: Causeway
+    note: Someone took your dog. Chase the van through Miami in a storm. The fastest times go on the leaderboard.
+    image: /assets/images/advent/12.jpg
+    play: /games/causeway/
   - day: 13
     theme: Q2hhaW4gcmVhY3Rpb24=
   - day: 14

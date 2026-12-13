@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- The user's web export of 12/12/2026, with our own page around it: a start
+     screen that asks for a name and shows the best times. The game's files
+     (index.js, .wasm, .pck) are as exported. Scoreboard: /_scores. -->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Causeway - Aristotle</title>
+	<meta name="description" content="Someone took your dog. Chase the van through Miami in a storm. Made in Aristotle in a day.">
+	<meta property="og:title" content="Causeway">
+	<meta property="og:description" content="Someone took your dog. Chase the van through Miami in a storm. Made in Aristotle in a day.">
+	<meta property="og:image" content="https://aristotle.games/assets/images/advent/12.jpg">
+	<meta property="og:url" content="https://aristotle.games/games/causeway/">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="theme-color" content="#0d0d0d">
+	<link rel="icon" type="image/png" href="index.icon.png">
+	<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+	<style>
+:root { --cream: #f3efe6; --muted: #cdc6b8; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #0b0d10; color: var(--cream); font: 16px/1.5 Inter, system-ui, sans-serif; }
+body.playing { overflow: hidden; touch-action: none; }
+#canvas { display: block; position: fixed; inset: 0; visibility: hidden; }
+#canvas:focus { outline: none; }
+.playing #canvas { visibility: visible; }
+
+.start { position: fixed; inset: 0; overflow: auto; display: flex; padding: 72px 24px 40px;
+	background: linear-gradient(90deg, rgba(8,10,13,.9) 0, rgba(8,10,13,.66) 42%, rgba(8,10,13,.12) 78%), url(/assets/images/advent/12.jpg) center / cover no-repeat #0b0d10; }
+.back { position: absolute; top: 22px; left: max(24px, 6vw); color: var(--muted); text-decoration: none; font-size: 15px; }
+.back:hover { color: var(--cream); }
+.panel { width: min(420px, 100%); margin: auto auto auto max(0px, calc(6vw - 24px)); }
+h1 { font: 700 clamp(38px, 6vw, 60px)/1.1 'Libre Baskerville', Georgia, serif; letter-spacing: -.015em; }
+.what { margin-top: 12px; font-size: 18px; color: var(--muted); }
+form { margin-top: 30px; }
+label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 7px; }
+.row { display: flex; gap: 10px; }
+input { flex: 1; min-width: 0; font: inherit; color: var(--cream); background: rgba(10,12,15,.72); border: 1px solid #5b5f66; border-radius: 7px; padding: 11px 14px; }
+input:focus { outline: 2px solid var(--cream); outline-offset: 1px; }
+button { font: 600 16px/1.5 Inter, system-ui, sans-serif; background: var(--cream); color: #14110e; border: 0; border-radius: 7px; padding: 12px 28px; cursor: pointer; }
+button:hover { background: #fffdf7; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+.say { min-height: 24px; margin-top: 9px; font-size: 15px; color: #ffb9a3; }
+.keys { font-size: 15px; color: var(--muted); display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; }
+.keys dt { color: var(--cream); font-weight: 500; }
+.times { margin-top: 30px; }
+.times h2 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.times ol { list-style: none; padding: 0; font-size: 15px; }
+.times li { display: flex; gap: 12px; padding: 4px 0; }
+.times li span:first-child { width: 16px; color: var(--muted); }
+.times li span:nth-child(2) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.times li span:last-child { font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+
+.load { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; gap: 14px; background: #0b0d10; color: var(--muted); padding: 24px; }
+.load progress { width: min(320px, 70vw); height: 6px; border: 0; border-radius: 3px; overflow: hidden; background: #2a2d33; }
+.load progress::-webkit-progress-bar { background: #2a2d33; }
+.load progress::-webkit-progress-value { background: var(--cream); }
+.load progress::-moz-progress-bar { background: var(--cream); }
+	</style>
+</head>
+<body>
+	<canvas id="canvas">Your browser cannot show this game.</canvas>
+
+	<main class="start" id="start">
+		<a class="back" href="/advent/#12">&larr; Advent calendar</a>
+		<div class="panel">
+			<h1>Causeway</h1>
+			<p class="what">Go get your dog back.</p>
+			<form id="form">
+				<label for="name">Your name on the leaderboard</label>
+				<div class="row">
+					<input id="name" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Player">
+					<button id="play">Play</button>
+				</div>
+				<p class="say" id="say" role="alert"></p>
+				<dl class="keys">
+					<dt>W / S</dt><dd>Throttle and brake</dd>
+					<dt>A / D</dt><dd>Steer</dd>
+					<dt>Space</dt><dd>Handbrake</dd>
+					<dt>R</dt><dd>Restart</dd>
+				</dl>
+			</form>
+			<p class="what" id="phone" hidden>This game needs a keyboard. Open it on a computer.</p>
+			<section class="times" id="times" hidden>
+				<h2>Best times</h2>
+				<ol id="list"></ol>
+			</section>
+		</div>
+	</main>
+
+	<div class="load" id="load" hidden>
+		<p id="load-text" role="status">Loading</p>
+		<progress id="bar" max="1" value="0"></progress>
+	</div>
+
+	<noscript><p class="load">This game needs JavaScript.</p></noscript>
+
+	<script src="index.js"></script>
+	<script>
+(function () {
+	"use strict";
+	var API = "/advent/api/causeway";
+	var CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":88410112,"index.wasm":38047590},"focusCanvas":true,"gdextensionLibs":[]};
+	var $ = function (id) { return document.getElementById(id); };
+
+	function time(ms) {
+		var s = Math.floor(ms / 1000), two = function (n) { return String(n).padStart(2, "0"); };
+		return two(Math.floor(s / 60)) + ":" + two(s % 60) + "." + two(Math.floor(ms % 1000 / 10));
+	}
+	fetch(API + "/top").then(function (r) { return r.ok ? r.json() : { scores: [] }; }).then(function (r) {
+		r.scores.slice(0, 5).forEach(function (row, i) {
+			var li = document.createElement("li");
+			[i + 1, row.name, time(row.elapsed_ms)].forEach(function (t) { var s = document.createElement("span"); s.textContent = t; li.append(s); });
+			$("list").append(li);
+		});
+		$("times").hidden = !r.scores.length;
+	}).catch(function () {});
+
+	if (matchMedia("(hover: none) and (pointer: coarse)").matches) {
+		$("form").hidden = true; $("phone").hidden = false;
+		return;
+	}
+	try { $("name").value = localStorage.getItem("player-name") || ""; } catch (e) {}
+
+	function fail(error) {
+		console.error(error);
+		$("start").hidden = true; $("load").hidden = false; $("bar").hidden = true;
+		$("load-text").textContent = typeof error === "string" ? error : "The game could not start. Reload the page to try again.";
+	}
+	var missing = Engine.getMissingFeatures({ threads: false });
+	if (missing.length) return fail("This browser is missing what the game needs: " + missing.join(", "));
+
+	/* The download starts now, while the player types a name. */
+	CONFIG.onProgress = function (done, all) { if (all > 0) $("bar").value = done / all; };
+	var engine = new Engine(CONFIG);
+	var ready = Promise.all([engine.init("index"), engine.preloadFile("index.pck", "index.pck")]);
+	ready.catch(function () {});
+
+	/* Skip the intro, and the picture freezes for some seconds while the game
+	   makes its graphics. The ride's clock runs on, and the game gives up on the
+	   leaderboard, so a good time would be lost. The game asks the leaderboard
+	   for a ride number when a ride starts: if the first ride starts with a
+	   freeze, press the game's own Restart key when it is over. */
+	var send = window.fetch, opened = 0;
+	window.fetch = function (address) {
+		if (!opened && /\/v1\/runs$/.test(address)) opened = performance.now();
+		return send.apply(this, arguments);
+	};
+	function watchFirstRide() {
+		var last = performance.now(), thawed = 0, good = 0;
+		requestAnimationFrame(function look() {
+			var now = performance.now(), gap = now - last; last = now;
+			if (gap > 1000) thawed = now;
+			good = gap < 250 ? good + 1 : 0;
+			if (opened && good >= 4 && thawed > opened - 700)
+				return ["keydown", "keyup"].forEach(function (type) { $("canvas").dispatchEvent(new KeyboardEvent(type, { code: "KeyR", key: "r", bubbles: true })); });
+			if (!opened || now - opened < 3000) requestAnimationFrame(look);
+		});
+	}
+
+	$("form").addEventListener("submit", function (event) {
+		event.preventDefault();
+		var name = $("name").value.trim();
+		$("play").disabled = true; $("say").textContent = "";
+		var as = API + "/as/" + encodeURIComponent(name || "Player");
+		fetch(as + "/name").then(function (r) { return r.ok ? r.json() : { ok: true }; }).catch(function () { return { ok: true }; }).then(function (r) {
+			$("play").disabled = false;
+			if (!r.ok) { $("say").textContent = "Pick another name. Letters and numbers only."; $("name").select(); return; }
+			try { localStorage.setItem("player-name", name); } catch (e) {}
+			window.CAUSEWAY_LEADERBOARD_URL = as;   /* the game reads this when it starts */
+			$("start").hidden = true; $("load").hidden = false;
+			ready.then(function () { document.body.classList.add("playing"); return engine.start({ args: ["--main-pack", "index.pck"] }); })
+				.then(function () { $("load").hidden = true; watchFirstRide(); }).catch(fail);
+		});
+	});
+})();
+	</script>
+</body>
+</html>

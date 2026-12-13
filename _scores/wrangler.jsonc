@@ -1,0 +1,21 @@
+// The scoreboard for the games in the advent calendar.
+//
+// Deploy from THIS directory:  npx wrangler deploy
+// It owns one path on the site and nothing else. It holds no secrets and does
+// not share anything with the Workers that run Aristotle itself.
+{
+	"$schema": "https://unpkg.com/wrangler/config-schema.json",
+	"name": "aristotle-advent-scores",
+	"main": "src/index.js",
+	"compatibility_date": "2026-09-01",
+	"account_id": "e7d7af4efbb46380a5955bb7c91d0d0b",
+	"workers_dev": false,
+	"preview_urls": false,
+	"routes": [{ "pattern": "aristotle.games/advent/api/*", "zone_name": "aristotle.games" }],
+	"observability": { "enabled": true },
+	"d1_databases": [
+		{ "binding": "DB", "database_name": "aristotle-advent-scores", "database_id": "15606ed7-653c-44bf-ab69-e039fae8235e", "migrations_dir": "migrations" }
+	],
+	// Counted by address at the edge and never stored.
+	"ratelimits": [{ "name": "LIMIT", "namespace_id": "2412", "simple": { "limit": 120, "period": 60 } }]
+}
