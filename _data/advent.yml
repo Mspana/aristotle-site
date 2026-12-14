@@ -48,6 +48,11 @@ days:
     play: /games/causeway/
   - day: 13
     theme: Q2hhaW4gcmVhY3Rpb24=
+    game: Chain Reaction
+    note: "It's a Spelunky knock off, but with lots more explosions!"
+    image: /assets/images/advent/13.jpg
+    play: /games/chain-reaction/
+    post: /blog/2026/12/13/chain-reaction/
   - day: 14
     theme: QmlnZ2VyIGFuZCBzbWFsbGVy
   - day: 15
