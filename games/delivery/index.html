@@ -106,7 +106,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cream); outline
 	CONFIG.onProgress = function (done) { gotWasm = done; progress(); };
 
 	async function loadPack() {
-		var response = await fetch("index.pck.gz");
+		var response = await fetch("index.pck.gz?v=20261220");
 		if (!response.ok) throw new Error("index.pck.gz: " + response.status);
 		var reader = response.body.getReader(), parts = [], part;
 		while (!(part = await reader.read()).done) { parts.push(part.value); gotPack += part.value.length; progress(); }
