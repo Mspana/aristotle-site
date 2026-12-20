@@ -67,6 +67,11 @@ days:
     theme: TWlycm9y
   - day: 18
     theme: RGVsaXZlcnk=
+    game: Delivery
+    note: A little flying game about delivering mail as a pigeon.
+    image: /assets/images/advent/18.jpg
+    play: /games/delivery/
+    post: /blog/2026/12/20/delivery/
   - day: 19
     theme: TWFnbmV0cw==
   - day: 20
