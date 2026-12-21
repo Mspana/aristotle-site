@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- The user's web export of 12/21/2026, with our own start page around it.
+     The game's files are as exported. -->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Night Shift - Aristotle</title>
+	<meta name="description" content="You're on a rooftop at night with a flashlight. Shine it at the windows to turn their lights off. Made in Aristotle.">
+	<meta property="og:title" content="Night Shift">
+	<meta property="og:description" content="You're on a rooftop at night with a flashlight. Shine it at the windows to turn their lights off. Made in Aristotle.">
+	<meta property="og:image" content="https://aristotle.games/assets/images/advent/16.jpg">
+	<meta property="og:url" content="https://aristotle.games/games/night-shift/">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="theme-color" content="#0d0d0d">
+	<link rel="icon" type="image/png" href="index.icon.png">
+	<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+	<style>
+:root { --cream: #f3efe6; --muted: #cdc6b8; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #0b0d10; color: var(--cream); font: 16px/1.5 Inter, system-ui, sans-serif; }
+body.playing { overflow: hidden; touch-action: none; }
+#canvas { display: block; position: fixed; inset: 0; visibility: hidden; }
+#canvas:focus { outline: none; }
+.playing #canvas { visibility: visible; }
+
+.start { position: fixed; inset: 0; overflow: auto; display: flex; padding: 72px 24px 40px;
+	background: linear-gradient(90deg, rgba(8,10,13,.9) 0, rgba(8,10,13,.66) 42%, rgba(8,10,13,.12) 78%), url(start.jpg) center / cover no-repeat #0b0d10; }
+.back { position: absolute; top: 22px; left: max(24px, 6vw); color: var(--muted); text-decoration: none; font-size: 15px; }
+.back:hover { color: var(--cream); }
+.panel { width: min(420px, 100%); margin: auto auto auto max(0px, calc(6vw - 24px)); }
+h1 { font: 700 clamp(38px, 6vw, 60px)/1.1 'Libre Baskerville', Georgia, serif; letter-spacing: -.015em; }
+.what { margin-top: 12px; font-size: 18px; color: var(--muted); }
+form { margin-top: 30px; }
+button { font: 600 16px/1.5 Inter, system-ui, sans-serif; background: var(--cream); color: #14110e; border: 0; border-radius: 7px; padding: 12px 28px; cursor: pointer; }
+button:hover { background: #fffdf7; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+.keys { margin-top: 30px; font-size: 15px; color: var(--muted); display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; }
+.keys dt { color: var(--cream); font-weight: 500; }
+[hidden] { display: none !important; }
+
+.load { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; gap: 14px; background: #0b0d10; color: var(--muted); padding: 24px; }
+.load progress { width: min(320px, 70vw); height: 6px; border: 0; border-radius: 3px; overflow: hidden; background: #2a2d33; }
+.load progress::-webkit-progress-bar { background: #2a2d33; }
+.load progress::-webkit-progress-value { background: var(--cream); }
+.load progress::-moz-progress-bar { background: var(--cream); }
+	</style>
+</head>
+<body>
+	<canvas id="canvas">Your browser cannot show this game.</canvas>
+
+	<main class="start" id="start">
+		<a class="back" href="/advent/#16">&larr; Advent calendar</a>
+		<div class="panel">
+			<h1>Night Shift</h1>
+			<p class="what">You're on a rooftop at night with a flashlight. Shine it at the windows to turn their lights off.</p>
+			<form id="form">
+				<button id="play">Play</button>
+				<dl class="keys">
+					<dt>Mouse</dt><dd>Aim the flashlight</dd>
+					<dt>Click</dt><dd>Light on, light off</dd>
+				</dl>
+			</form>
+			<p class="what" id="phone" hidden>This game needs a keyboard. Open it on a computer.</p>
+		</div>
+	</main>
+
+	<div class="load" id="load" hidden>
+		<p id="load-text" role="status">Loading</p>
+		<progress id="bar" max="1" value="0"></progress>
+	</div>
+
+	<noscript><p class="load">This game needs JavaScript.</p></noscript>
+
+	<script src="index.js"></script>
+	<script>
+(function () {
+	"use strict";
+	var CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":937360,"index.wasm":38047590},"focusCanvas":true,"gdextensionLibs":[]};
+	var $ = function (id) { return document.getElementById(id); };
+
+	if (matchMedia("(hover: none) and (pointer: coarse)").matches) {
+		$("form").hidden = true; $("phone").hidden = false;
+		return;
+	}
+	function fail(error) {
+		console.error(error);
+		$("start").hidden = true; $("load").hidden = false; $("bar").hidden = true;
+		$("load-text").textContent = typeof error === "string" ? error : "The game could not start. Reload the page to try again.";
+	}
+	var missing = Engine.getMissingFeatures({ threads: false });
+	if (missing.length) return fail("This browser is missing what the game needs: " + missing.join(", "));
+
+	/* The download starts now, while the player reads the keys. */
+	CONFIG.onProgress = function (done, total) { if (total) $("bar").value = done / total; };
+	var engine = new Engine(CONFIG);
+	var ready = Promise.all([engine.init("index"), engine.preloadFile("index.pck?v=20261221", "index.pck")]);
+	ready.catch(function () {});
+
+	$("form").addEventListener("submit", function (event) {
+		event.preventDefault();
+		$("start").hidden = true; $("load").hidden = false;
+		ready.then(function () { document.body.classList.add("playing"); return engine.start({ args: ["--main-pack", "index.pck"] }); })
+			.then(function () { $("load").hidden = true; }).catch(fail);
+	});
+})();
+	</script>
+</body>
+</html>

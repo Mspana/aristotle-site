@@ -42,6 +42,7 @@ ideas:
 
 # Pictures for the "Latest" cards, by post URL. A post with none shows the mark.
 thumbnails:
+  /blog/2026/12/21/night-shift/: /assets/images/advent/16.jpg
   /blog/2026/12/21/back-to-nature/: /assets/images/advent/5.jpg?v=2
   /blog/2026/12/20/delivery/: /assets/images/advent/18.jpg
   /blog/2026/12/13/chain-reaction/: /assets/images/advent/13.jpg

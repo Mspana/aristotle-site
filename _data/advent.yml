@@ -68,6 +68,11 @@ days:
     play: /games/deep-water/
   - day: 16
     theme: TmlnaHQgc2hpZnQ=
+    game: Night Shift
+    note: You're on a rooftop at night with a flashlight. Shine it at the windows to turn their lights off.
+    image: /assets/images/advent/16.jpg
+    play: /games/night-shift/
+    post: /blog/2026/12/21/night-shift/
   - day: 17
     theme: TWlycm9y
   - day: 18
