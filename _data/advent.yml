@@ -41,6 +41,11 @@ days:
     theme: RWNobw==
   - day: 9
     theme: VGlueSB3b3JsZA==
+    game: Tiny World
+    note: Jump from spinning planet to spinning planet, and make your way to the top.
+    image: /assets/images/advent/9.jpg
+    play: /games/tiny-world/
+    post: /blog/2026/12/21/tiny-world/
   - day: 10
     theme: UmV3aW5k
   - day: 11
