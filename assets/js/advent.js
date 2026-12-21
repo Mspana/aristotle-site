@@ -39,7 +39,7 @@
 
   function label(w) {
     var s = MONTH + " " + w.d.day;
-    if (w.open) s += ": " + theme(w.d) + (w.d.game ? ". " + w.d.game : "");
+    if (w.open) s += ": " + theme(w.d) + (w.d.game ? ". " + w.d.game : "") + (w.d.note ? ". " + w.d.note : "");
     else s += w.d.day > today ? ", closed" : ", open this window";
     w.button.setAttribute("aria-label", s);
   }
@@ -49,7 +49,10 @@
     w.open = true;
     if (w.d.image) { var i = el("img"); i.src = w.d.image; i.alt = ""; w.room.append(i); }
     else { w.canvas = el("canvas"); w.room.append(w.canvas); AdventScenes.draw(w.canvas, w.d.day, 1, true); }
-    w.button.append(el("span", "theme", w.d.game || theme(w.d)));
+    /* The name, and under it the note, which shows on hover. */
+    var t = el("span", "theme"); t.append(el("span", "name", w.d.game || theme(w.d)));
+    if (w.d.note) { var n = el("span", "note"); n.append(el("span", "", w.d.note)); t.append(n); w.li.classList.add("noted"); }
+    w.button.append(t);
     void w.li.offsetWidth;
     w.li.classList.add("open"); label(w); remember(w.d.day);
   }

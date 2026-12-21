@@ -68,7 +68,7 @@
 .win .frame { position: absolute; inset: -7px -7px -5px; border-radius: 4px 4px 0 0; background: var(--stone); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
 .win .sill { position: absolute; left: -13px; right: -13px; bottom: -13px; height: 9px; background: var(--stone-dark); }
 .win .sill::before { content: ""; position: absolute; left: 1px; right: 1px; top: -6px; height: 8px; border-radius: 8px 10px 3px 3px; background: var(--snow); }
-.win .room { position: absolute; inset: 0; overflow: hidden; background: #170f0e; box-shadow: inset 0 0 0 2px #2a1a16; }
+.win .room { position: absolute; inset: 0; overflow: hidden; background: #170f0e; box-shadow: inset 0 0 0 2px #2a1a16; transition: filter .3s; }
 .win .room canvas, .win .room img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0; transition: opacity .5s .15s; }
 .win .room::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 16px rgba(20,8,4,.6), inset 0 0 0 2px #2a1a16; }
 .win.open .room canvas, .win.open .room img { opacity: 1; }
@@ -104,10 +104,26 @@
 .win.open .plate { opacity: 1; }
 .win .theme {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 22px 7px 7px; font-size: 13.5px; line-height: 1.22; font-weight: 600; text-align: center;
-  color: #fff; background: linear-gradient(180deg, transparent, rgba(20,8,6,.82)); opacity: 0; transition: opacity .4s .5s; text-wrap: balance;
+  color: #fff; background: linear-gradient(180deg, transparent, rgba(20,8,6,.82)); opacity: 0; text-wrap: balance;
+  display: grid; grid-template-rows: auto 0fr; max-height: 100%; overflow: hidden;
+  transition: opacity .4s .5s, grid-template-rows .35s cubic-bezier(.2,.7,.2,1);
 }
 .win.open .theme { opacity: 1; }
-.win.open button:hover .room { filter: brightness(1.1); }
+.win.open:not(.noted) button:hover .room { filter: brightness(1.1); }
+/* on hover the room darkens, the name rises, and the note comes up under it */
+.win .theme .note { min-height: 0; overflow: hidden; }
+.win .theme .note span {
+  display: block; padding-top: 5px; font-size: 11.5px; line-height: 1.32; font-weight: 400; color: rgba(255,255,255,.86); text-wrap: pretty;
+  opacity: 0; transform: translateY(12px); transition: opacity .25s, transform .35s cubic-bezier(.2,.7,.2,1);
+}
+.win.noted.open button:focus-visible .room { filter: brightness(.36); }
+.win.noted.open button:focus-visible .theme { grid-template-rows: auto 1fr; }
+.win.noted.open button:focus-visible .note span { opacity: 1; transform: none; transition-delay: .06s; }
+@media (hover: hover) {
+  .win.noted.open button:hover .room { filter: brightness(.36); }
+  .win.noted.open button:hover .theme { grid-template-rows: auto 1fr; }
+  .win.noted.open button:hover .note span { opacity: 1; transform: none; transition-delay: .06s; }
+}
 
 /* today: light through the gap between the shutters */
 .win.today:not(.open) .halo { opacity: .9; animation: adv-breathe 3.2s ease-in-out infinite; }
