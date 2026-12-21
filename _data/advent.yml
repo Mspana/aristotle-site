@@ -65,6 +65,10 @@ days:
     post: /blog/2026/12/13/chain-reaction/
   - day: 14
     theme: QmlnZ2VyIGFuZCBzbWFsbGVy
+    game: Frontier
+    note: Build a ship, then grow it with parts from pirates and asteroids until it is big enough for the boss.
+    image: /assets/images/advent/14.jpg
+    play: /games/frontier/
   - day: 15
     theme: RGVlcCB3YXRlcg==
     game: deep water
