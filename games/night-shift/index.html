@@ -79,7 +79,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cream); outline
 	<script>
 (function () {
 	"use strict";
-	var CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":937360,"index.wasm":38047590},"focusCanvas":true,"gdextensionLibs":[]};
+	var CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":937312,"index.wasm":38047590},"focusCanvas":true,"gdextensionLibs":[]};
 	var $ = function (id) { return document.getElementById(id); };
 
 	if (matchMedia("(hover: none) and (pointer: coarse)").matches) {
@@ -97,7 +97,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cream); outline
 	/* The download starts now, while the player reads the keys. */
 	CONFIG.onProgress = function (done, total) { if (total) $("bar").value = done / total; };
 	var engine = new Engine(CONFIG);
-	var ready = Promise.all([engine.init("index"), engine.preloadFile("index.pck?v=20261221", "index.pck")]);
+	var ready = Promise.all([engine.init("index"), engine.preloadFile("index.pck?v=20261221c", "index.pck")]);
 	ready.catch(function () {});
 
 	$("form").addEventListener("submit", function (event) {
