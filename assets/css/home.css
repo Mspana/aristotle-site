@@ -231,6 +231,8 @@
 .bar nav { display: flex; gap: 26px; }
 .home .bar nav a { font-size: 14.5px; color: var(--text-secondary); text-decoration: none; }
 .home .bar nav a:hover { color: var(--cream); }
+.home .bar .bar-in-link { font-size: 14.5px; font-weight: 600; color: var(--cream); text-decoration: none; white-space: nowrap; }
+.home .bar .bar-in-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .home .bar .bar-dl {
   font-size: 14px; font-weight: 600; text-decoration: none; padding: 8px 16px; border-radius: 999px;
   background: var(--cream); color: var(--bg-dark);
@@ -347,10 +349,14 @@
 
 
 /* ---- narrow screens --------------------------------------------------- */
+@media (max-width: 1000px) {
+  .bar-in, .bar-right { gap: 18px; }
+  .bar nav { gap: 16px; }
+}
 @media (max-width: 900px) {
   .bar-in { padding: 0 16px; gap: 16px; }
   .bar nav { display: none; }
-  .bar-right { gap: 0; }
+  .bar-right { gap: 18px; }
   .bar:not(.scrolled) .bar-mark, .bar:not(.scrolled) .bar-right { transform: none; }
   .foot-in { grid-template-columns: 1fr 1fr; padding: 40px 16px 32px; }
   .foot-brand { grid-column: 1 / -1; }
@@ -368,6 +374,10 @@
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .plans { grid-template-columns: 1fr; gap: 12px; }
   .plan .for, .plan .price { min-height: 0; }
+}
+@media (max-width: 360px) {
+  .bar-in, .bar-right { gap: 12px; }
+  .home .bar .bar-dl { padding: 8px 12px; }
 }
 @media (max-width: 520px) {
   .composer label { font-size: 15px; }
