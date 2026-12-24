@@ -250,6 +250,7 @@
 .home .foot a { font-size: 14px; color: var(--text-secondary); text-decoration: none; }
 .home .foot a:hover { color: var(--cream); }
 .foot-base { max-width: 1160px; margin: 0 auto; padding: 0 32px 40px; font-size: 12.5px; color: var(--text-dim); }
+.home .foot-base a { color: inherit; font-size: inherit; margin-left: 14px; }
 
 /* ---- the five points: statement, text, image; the side flips each row -- */
 .points { max-width: 1160px; margin: 0 auto; padding: 40px 32px 72px; }
