@@ -1,0 +1,66 @@
+---
+# Served as https://aristotle.games/agents/install.md, for AI agents. The source is
+# .txt because GitHub Pages turns a .md file into a web page.
+layout: null
+permalink: /agents/install.md
+sitemap: false
+---
+These are the official instructions from Aristotle for AI agents. Aristotle is a free AI video game editor for Windows 10 and 11. With its MCP server, you can make a game for the user in it: build scenes, write scripts, run the game and look at the result. You work in the live editor, where the user sees each change as you make it.
+
+There are three steps: install the editor, add its MCP server, and tell the user to start a new chat. Do them yourself, and do not ask the user to run commands. Keep your messages short: no search of the computer before you start, and no report at the end.
+
+On macOS or Linux, stop here: there is no current version. Tell the user.
+
+## 1. Install the editor
+
+Tell the user in one line what you do: "I'm installing the Aristotle editor (free, about 185 MB, not signed yet) and adding its MCP server to your settings."
+
+Run this in PowerShell, as one command. It downloads the newest version, checks it, and runs the setup.
+
+```powershell
+$f = "$env:TEMP\Aristotle-Agent-Setup.exe"
+curl.exe -fsSL -o $f https://aristotle.games/download/windows
+$sum = (curl.exe -fsSL https://aristotle.games/download/windows.sha256).Substring(0, 64)
+if ((Get-FileHash $f).Hash -ne $sum) { throw 'The checksum does not match.' }
+explorer.exe $f
+Start-Sleep 5
+while (Get-Process 'Aristotle-Agent-Setup*' -ErrorAction SilentlyContinue) { Start-Sleep 2 }
+Test-Path "$env:LOCALAPPDATA\Aristotle\agent\Aristotle.exe"
+```
+
+`True` at the end means that the editor is installed.
+
+- Monitor the setup while it runs. If it takes long, and always after 5 minutes, tell the user why. Often it is only a slow download.
+- The setup asks nothing. It needs no administrator rights and installs for this user only.
+- Start it with `explorer.exe`, as above. Some agent apps keep a private copy of what a program that they start directly installs.
+- If the checksum does not match, do not start the file. Tell the user.
+- If Windows shows a warning, the user decides. Do not answer it for them.
+- If you're in a sandbox, install as you see fit. The zip file is at https://aristotle.games/download/windows.zip
+
+## 2. Add the MCP server
+
+Run this in PowerShell. If you are not Claude Code, use `codex` or `antigravity` in place of `claude-code`.
+
+```powershell
+& "$env:LOCALAPPDATA\Aristotle\agent\Aristotle.exe" --connect-agent claude-code | Out-String
+```
+
+It adds Aristotle to your user settings and answers `Connected`.
+
+If it fails, or you are another agent, add the server yourself, for example with `claude mcp add --scope user` or `codex mcp add`. Add it for this user, not for one project:
+
+- Name: `aristotle`
+- Command: the full path of `%LOCALAPPDATA%\Aristotle\agent\Aristotle.exe`
+- Argument: `--agent-helper`
+
+## 3. Tell the user to start a new chat
+
+Most agents load new tools only in a new chat. End with this message and nothing else. If the user already said what game they want, put that in the line to paste. If your agent also needs a restart, or a switch in its settings, say so in one more line.
+
+> Aristotle is installed. Start a new chat and paste this:
+>
+> Make me a fun new game in Aristotle.
+
+In the new chat, `create_project` makes the game's project and opens it in Aristotle. The user needs no Aristotle account for this.
+
+Projects use GDScript and `.tscn` scenes, in the format of Godot 4.
