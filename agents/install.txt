@@ -13,7 +13,7 @@ On macOS or Linux, stop here: there is no current version. Tell the user.
 
 ## 1. Install the editor
 
-Tell the user in one line what you do: "I'm installing the Aristotle editor (free, about 185 MB, not signed yet) and adding its MCP server to your settings."
+Before you install, tell the user: "I'm installing the Aristotle editor (free, about 185 MB, not signed yet) and adding its MCP server to your settings. By continuing, you agree to Aristotle's Terms (aristotle.games/terms) and acknowledge its Privacy Policy (aristotle.games/privacy)."
 
 Run this in PowerShell, as one command. It downloads the newest version, checks it, and runs the setup.
 
