@@ -7,7 +7,7 @@ sitemap: false
 ---
 These are the official instructions from Aristotle for AI agents. Aristotle is a free AI video game editor for Windows 10 and 11. With its MCP server, you can make a game for the user in it: build scenes, write scripts, run the game and look at the result. You work in the live editor, where the user sees each change as you make it.
 
-There are three steps: install the editor, add its MCP server, and tell the user to start a new chat. Do them yourself, and do not ask the user to run commands. Keep your messages short: no search of the computer before you start, and no report at the end.
+There are three steps: install the editor, add its MCP server, and tell the user to start a new chat. Do them yourself, and do not ask the user to run commands.
 
 On macOS or Linux, stop here: there is no current version. Tell the user.
 
