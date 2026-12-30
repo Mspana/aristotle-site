@@ -236,7 +236,10 @@
   display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fdf3e6;
 }
 .bar-mark svg { width: 30px; height: 30px; }
-.bar-mark span { font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700; }
+.bar-mark span { position: relative; font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700; line-height: 30px; }
+/* "Beta" hangs below the end of the name and takes no room of its own. The
+   download page and the sign-in page draw it the same way. */
+.bar-mark small { position: absolute; right: 0; top: 25px; font: 500 11.5px/1 Inter, sans-serif; color: #8c867b; }
 /* At rest the mark is at the left edge and the links at the right. At the top
    of the page they are moved together to the centre: --mark-shift and
    --right-shift (set in home.js) are the distances each has to travel. */
