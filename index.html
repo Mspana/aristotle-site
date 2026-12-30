@@ -116,8 +116,21 @@ extra_js:
   <div class="pitch">
     <h1><span class="nw">Make a AAA Game</span> <span class="nw">with an Indie Team</span></h1>
     <p class="sub">Aristotle gives you a team of AI agents that build with you.</p>
-    <a class="download" href="{{ '/download' | relative_url }}">Download Aristotle</a>
-    <p class="download-note">Free. For Windows and macOS.</p>
+    {%- comment -%}
+      Two ways in and nothing else (12/29): Download, or the person's own
+      AI agent. The second button copies a line; the agent that gets it installs
+      Aristotle with /agents/install.md (source: agents/install.txt). The note is
+      empty until a browser does not let the page copy. assets/js/home.js.
+    {%- endcomment %}
+    <div class="get">
+      <a class="download" href="{{ '/download' | relative_url }}">Download</a>
+      <button class="copy-prompt" id="copy-prompt" type="button" data-prompt="Install the Aristotle editor and add its MCP server to your settings. Follow https://aristotle.games/agents/install.md">
+        {% include agent-logos.html %}
+        <svg class="i-done" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.3 3.3L13 5"/></svg>
+        <span id="copy-prompt-label" aria-live="polite">Let your agent install it</span>
+      </button>
+    </div>
+    <p class="download-note" id="download-note" aria-live="polite"></p>
   </div>
 </section>
 

@@ -261,6 +261,47 @@
     });
   });
 
+  /* ---- Let your agent install it ------------------------------------------------ */
+  // It copies a line for the person's own AI agent. For 3 seconds the button itself
+  // says that it is copied, and where it goes.
+  var copyBtn = $('copy-prompt');
+  var copyLabel = $('copy-prompt-label');
+  var copyWords = copyLabel.textContent;
+  var note = $('download-note');
+  var copyTimer;
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var box = document.createElement('textarea');
+      box.value = text;
+      box.style.position = 'fixed';
+      box.style.opacity = '0';
+      document.body.appendChild(box);
+      box.select();
+      var ok = document.execCommand('copy');
+      box.remove();
+      copyBtn.focus();
+      if (ok) resolve(); else reject();
+    });
+  }
+
+  copyBtn.addEventListener('click', function () {
+    copyText(copyBtn.dataset.prompt).then(function () {
+      copyBtn.classList.add('done');
+      copyLabel.textContent = 'Copied. Paste it into your agent';
+      note.textContent = '';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () {
+        copyBtn.classList.remove('done');
+        copyLabel.textContent = copyWords;
+      }, 3000);
+    }, function () {
+      // The line stays, because the person has to copy it by hand.
+      note.textContent = copyBtn.dataset.prompt;
+    });
+  });
+
   /* ---- start ------------------------------------------------------------------ */
   if (reduce) {
     setPaused(true);

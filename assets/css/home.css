@@ -42,22 +42,52 @@
 .pitch .sub {
   font-size: 20px;
   color: var(--text-secondary);
-  max-width: 26ch;
-  margin: 0 auto 40px;
+  text-wrap: balance;
+  margin: 0 auto 36px;
 }
 .download {
-  display: inline-block;
+  display: inline-flex; align-items: center; justify-content: center;
   background: var(--cream);
   color: var(--bg-dark) !important;
   text-decoration: none;
   font-size: 17px;
   font-weight: 600;
-  padding: 17px 34px;
-  border-radius: 7px;
+  height: 58px; padding: 0 40px;
+  border-radius: 8px;
   transition: background .15s;
 }
 .download:hover { background: #fffdf7; }
-.download-note { margin-top: 12px; font-size: 13px; color: var(--text-dim); }
+/* The agent's way in, beside Download: the same height, an outline in place of the fill. */
+.get { display: flex; justify-content: center; gap: 12px; }
+.copy-prompt {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-width: 350px;   /* the logos and the words, so that "Copied..." does not change the width */
+  white-space: nowrap;
+  background: transparent;
+  color: var(--cream);
+  font: inherit; font-size: 17px; font-weight: 600;
+  height: 58px; padding: 0 26px;
+  border: 1px solid rgba(243, 239, 230, .34);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.copy-prompt:hover { background: rgba(243, 239, 230, .07); border-color: rgba(243, 239, 230, .6); }
+/* The agents that the line is for. Claude's mark has its own colour, the others are the colour of the text. */
+.agents { display: inline-flex; align-items: center; gap: 6px; }
+.agents svg { width: 19px; height: 19px; flex: none; }
+.agents .claude { color: #d97757; }
+.i-done { width: 17px; height: 17px; flex: none; }
+.copy-prompt .i-done, .copy-prompt.done .agents { display: none; }
+.copy-prompt.done .i-done { display: inline; }
+/* One above the other, each as wide as the column. */
+@media (max-width: 600px) {
+  .get { flex-direction: column; }
+  .copy-prompt { min-width: 0; padding: 0 12px; }
+}
+/* Only when the browser does not let the page copy: the line, to copy by hand. */
+.download-note { margin-top: 14px; font-size: 14px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.download-note:empty { display: none; }
 
 /* ---- the reel: one looping, silent video, 16:9, with no caption ---------- */
 .show {
@@ -378,6 +408,9 @@
 @media (max-width: 360px) {
   .bar-in, .bar-right { gap: 12px; }
   .home .bar .bar-dl { padding: 8px 12px; }
+  .copy-prompt { gap: 9px; font-size: 15px; padding: 0 6px; }
+  .agents { gap: 5px; }
+  .agents svg { width: 17px; height: 17px; }
 }
 @media (max-width: 520px) {
   .composer label { font-size: 15px; }
