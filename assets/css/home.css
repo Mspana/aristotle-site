@@ -241,11 +241,12 @@
   display: flex; align-items: center; gap: 28px;
   --group-gap: 48px;   /* mark to links while they sit together at the top */
 }
+/* The logo of the program's loading screen: the same mark, Bold, and the logo's own cream. */
 .home .bar-mark {
-  display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--cream);
+  display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fdf3e6;
 }
 .bar-mark svg { width: 30px; height: 30px; }
-.bar-mark span { font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; }
+.bar-mark span { font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700; }
 /* At rest the mark is at the left edge and the links at the right. At the top
    of the page they are moved together to the centre: --mark-shift and
    --right-shift (set in home.js) are the distances each has to travel. */
