@@ -21,13 +21,14 @@
   align-items: start;
   grid-template-columns: minmax(0, 760px);
   justify-content: center;
-  grid-template-areas: "media" "ask" "pitch";
+  grid-template-areas: "media" "ask" "ways" "pitch";
   row-gap: 22px;
 }
 .home-hero > * { min-width: 0; }
 .media { grid-area: media; }
 .ask   { grid-area: ask; }
-.pitch { grid-area: pitch; margin-top: 32px; text-align: center; }
+.ways  { grid-area: ways; margin-top: 10px; text-align: center; }   /* clear of the composer's glow */
+.pitch { grid-area: pitch; margin-top: 34px; text-align: center; }
 
 .pitch h1 {
   font-family: 'Libre Baskerville', Georgia, serif;
@@ -43,7 +44,7 @@
   font-size: 20px;
   color: var(--text-secondary);
   text-wrap: balance;
-  margin: 0 auto 36px;
+  margin: 0 auto;
 }
 .download {
   display: inline-flex; align-items: center; justify-content: center;
