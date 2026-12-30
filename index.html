@@ -13,7 +13,11 @@ extra_js:
   the composer; then the pitch and Download; then Latest. The line "All games
   are real and playable" went with the caption; the library's rule (every card
   has a working Play link) still holds. The mark lives in the top bar (changed
-  10/10).
+  10/10). In a wide window (12/29) the text and the two buttons are at the left and
+  the reel takes two thirds at the right, with the composer on its lower edge;
+  in a narrower one everything is in one column. Below (Matthew, 12/29): Latest,
+  the games, one sentence with a button to the plans, the five points, then the
+  pricing at the end; the questions are gone.
   Plan: modules/ai/docs/design/site_composer_handoff.md in the engine repo.
   Content lives in _data/home.yml.
 {%- endcomment -%}
@@ -26,7 +30,9 @@ extra_js:
   The top bar (Matthew, 9/27). Always visible: it holds the mark and Download,
   the page's main action. At the top of the page the mark and the links sit
   together, centred; once the page scrolls they slide apart, the mark to the
-  left edge and the links to the right. assets/js/home.js.
+  left edge and the links to the right. In a wide window they do not move: the
+  mark and the links at the left, Sign in and Download at the right.
+  assets/js/home.js.
 {%- endcomment %}
 <div class="bar" id="bar">
   <div class="bar-in">
@@ -39,9 +45,7 @@ extra_js:
         <a href="#why">Why Aristotle</a>
         <a href="#games">Games</a>
         <a href="#pricing">Pricing</a>
-        <a href="#questions">Questions</a>
         <a href="{{ '/blog' | relative_url }}">Blog</a>
-        <a href="{{ '/advent/' | relative_url }}">Advent calendar</a>
       </nav>
       <a class="bar-in-link" href="/account/">Sign in</a>
       <a class="bar-dl" href="{{ '/download' | relative_url }}">Download</a>
@@ -51,6 +55,7 @@ extra_js:
 
 <main>
 <section class="home-hero">
+  <div class="stage">
   <div class="media">
     {%- comment -%}
       The reel (Matthew, 11/21): three short scenes, one looping video, in place
@@ -59,6 +64,7 @@ extra_js:
       are 4 s of the golem, a flight through an asteroid field and a rainy city
       road, joined and cut to 1280 x 720 at 30 fps, no sound.
     {%- endcomment %}
+    <canvas class="glow" id="glow" width="32" height="18" aria-hidden="true"></canvas>
     <div class="show" id="show">
       <video id="reel" src="{{ '/assets/video/reel.mp4' | relative_url }}" poster="{{ '/assets/video/reel-poster.jpg' | relative_url }}"
              autoplay muted loop playsinline preload="auto"
@@ -112,6 +118,7 @@ extra_js:
       </div>
     </div>
   </div>
+  </div>
 
   <div class="ways">
     {%- comment -%}
@@ -133,35 +140,26 @@ extra_js:
   </div>
 
   <div class="pitch">
-    <h1><span class="nw">Make a AAA Game</span> <span class="nw">with an Indie Team</span></h1>
-    <p class="sub">Aristotle gives you a team of AI agents that build with you.</p>
+    <h1><span class="nw">Make Your</span> <span class="nw">Dream Game</span></h1>
+    <p class="sub">Aristotle is a game engine with a team of AI agents ready to bring your game to life. Because everyone deserves the ability to make the game of their dreams, no matter how big that dream is.</p>
   </div>
 </section>
 
 <section class="latest" id="latest">
   <h2>Latest</h2>
-  {%- comment -%}
-    The advent calendar takes the first of the three places in December 2026.
-    When it is over: remove this card and its link in the top bar, and set the
-    limit below back to 3.
-  {%- endcomment %}
-  <div class="news">
-    <a class="news-card" href="{{ '/advent/' | relative_url }}">
-      <div class="thumb"><img src="{{ '/assets/images/advent/og.jpg' | relative_url }}" alt="" loading="lazy"></div>
-      <time datetime="2026-12">December 1 to 24</time>
-      <div class="t">An advent calendar of games</div>
-      <div class="d">A new theme every day. A game made in a day.</div>
-    </a>
-    {%- for post in site.posts limit: 2 %}
+  <div class="cards">
+    {%- for post in site.posts limit: 3 %}
     {%- assign thumb = home.thumbnails[post.url] %}
-    <a class="news-card" href="{{ post.url | relative_url }}">
-      <div class="thumb">
+    <a class="card" href="{{ post.url | relative_url }}">
+      <span class="pic">
         {%- if thumb %}<img src="{{ thumb | relative_url }}" alt="" loading="lazy">
         {%- else %}<svg class="thumb-mark" aria-hidden="true"><use href="#mark"/></svg>{% endif %}
-      </div>
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
-      <div class="t">{{ post.title }}</div>
-      <div class="d">{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 22 }}</div>
+      </span>
+      <span class="meta news">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+        <span class="ttl">{{ post.title }}</span>
+        <span class="d">{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 22 }}</span>
+      </span>
     </a>
     {%- endfor %}
   </div>
@@ -171,82 +169,80 @@ extra_js:
 </section>
 
 {%- comment -%}
-  The five points (Matthew, 9/27): statement, text, image; the side flips each
-  row. Copy and proof: modules/ai/docs/design/site_front_page_messaging.md in
-  the engine repo. Every line has to be checkable. In particular, never "no
-  AI assets": the AI makes greyboxed placeholders.
+  The library: a plain list of games, with no rows by effort (Matthew, 12/29).
+  The whole card is the link; Play only looks like a button. Every card must
+  have a working Play link ("All games are real and playable").
+{%- endcomment %}
+<section class="sec" id="games" aria-labelledby="lib-h">
+  <h2 id="lib-h">Games made in Aristotle</h2>
+  <div class="cards">
+    {%- for game in home.showcase %}
+    <a class="card" href="{{ game.play | relative_url }}">
+      <span class="pic"><img src="{{ game.image | relative_url }}" alt="" loading="lazy"></span>
+      <span class="meta"><span class="ttl">{{ game.title }}</span> <span class="play">Play</span></span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+
+{%- comment -%}
+  One sentence and a button in the middle of the page (Matthew, 12/29), like
+  Unity's. The button scrolls to the plans at the end of the page.
+{%- endcomment %}
+<section class="chance" aria-labelledby="chance-h">
+  <h2 id="chance-h">Everyone should have the chance to make the games they imagine.</h2>
+  <p>Start making for free, or find the plan for you.</p>
+  <a class="to-plans" href="#pricing">Explore plans</a>
+</section>
+
+{%- comment -%}
+  The five points: statement, text, image; the side flips each row. The words
+  are Matthew's (12/30), the images are still those of the first version. Think
+  You is not built yet: take "Coming soon!" away when it is. Background:
+  modules/ai/docs/design/site_front_page_messaging.md in the engine repo.
 {%- endcomment %}
 <section class="points" id="why" aria-label="What Aristotle is for">
 
   <div class="point">
     <div class="point-text">
-      <h2>Easy to use</h2>
-      <p>Describe the game you want in one sentence. Aristotle builds it in the editor while you watch, then asks what to do next.</p>
-      <p>No setup. Sign in, or bring your own API key.</p>
+      <h2>Think Bigger</h2>
+      <p>A team of agents are at your disposal. Dream up a bigger, better, cooler game than you thought you could build before, and our agents will make it with you. And their work isn&rsquo;t hidden, it&rsquo;s right in front of you, in an editor you control.</p>
     </div>
     <div class="point-img"><img src="{{ '/assets/images/points/easy.jpg' | relative_url }}" alt="The Aristotle editor, with the AI planning a car soccer game in the panel on the right" loading="lazy"></div>
   </div>
 
   <div class="point">
     <div class="point-text">
-      <h2>Fully capable</h2>
-      <p>A full game engine, built on Godot. 2D and 3D, real scenes, real scripts, real physics.</p>
-      <p>The AI uses the same editor you do, and runs your game to check its own work.</p>
+      <h2>Think Faster</h2>
+      <p>You&rsquo;re not just one developer anymore. You have a whole group of agents ready to handle all aspects of development. Characters, mechanics, assets, animation &ndash; you name it, and they&rsquo;ll build it with you. And they&rsquo;ll quash bugs faster than they come up.</p>
     </div>
     <div class="point-img"><img src="{{ '/assets/images/posters/riftward.jpg' | relative_url }}" alt="Riftward, a MOBA made in Aristotle, in play" loading="lazy"></div>
   </div>
 
   <div class="point">
     <div class="point-text">
-      <h2>Fast</h2>
-      <p>A first playable game in about five minutes.</p>
-      <p>When something breaks, the AI reads the error, fixes it, and runs the game again. Minutes, not hours.</p>
+      <h2>Think Easier</h2>
+      <p>Control the editor with just natural language. Speak to agents, plan out the game, and sketch out your ideas, all just like you&rsquo;re talking to another person.</p>
     </div>
     <div class="point-img"><img src="{{ '/assets/images/points/fast.jpg' | relative_url }}" alt="Willowfell being built in the Aristotle editor" loading="lazy"><span class="tag">From the build timelapse</span></div>
   </div>
 
   <div class="point">
     <div class="point-text">
-      <h2>Focus on the creative work</h2>
-      <p>Aristotle handles the plumbing: scenes, signals, errors.</p>
-      <p>It blocks the game out in simple shapes so it runs. You bring the ideas, the design and the finished art.</p>
+      <h2>Think Smarter</h2>
+      <p>Access the most powerful frontier models with Pro, Max, and Teams plans. As the models get better, so do your games.</p>
     </div>
     <div class="point-img"><img src="{{ '/assets/images/posters/willowfell.jpg' | relative_url }}" alt="Willowfell, an old-world adventure made in Aristotle" loading="lazy"></div>
   </div>
 
   <div class="point">
     <div class="point-text">
-      <h2>Built for independent developers</h2>
-      <p>Free for individuals and small teams. The editor needs no account to open, and works offline.</p>
-      <p>Choose from top AI models, or bring your own key.</p>
+      <h2>Think You <span class="soon">Coming soon!</span></h2>
+      <p>Customize the Aristotle editor to suit your development style. Make new panels, workflows, and automations to make your next dev cycle easier. Connect with the full suite of editor features, launch new agents automatically, and supercharge your development.</p>
     </div>
     <div class="point-img"><img src="{{ '/assets/images/points/indie.jpg' | relative_url }}" alt="Neon League, car soccer made in Aristotle, in play" loading="lazy"></div>
   </div>
 
-</section>
-
-{%- comment -%}
-  The library. Only rows with real games are shown: One days and One weeks
-  join when there is something in them. Every card must have a working Play
-  link ("All games are real and playable").
-{%- endcomment %}
-<section class="sec" id="games" aria-labelledby="lib-h">
-  <h2 id="lib-h">Games made in Aristotle</h2>
-  <div class="shelf">
-    <div class="shelf-head"><h3>One shots</h3><span>One message, nothing after it</span></div>
-    <div class="cards">
-      {%- for game in home.showcase %}
-      <div class="card">
-        <div class="pic"><img src="{{ game.image | relative_url }}" alt="" loading="lazy"></div>
-        <div class="meta">
-          <span class="ttl">{{ game.title }}</span>
-          <span class="cap">{{ game.made_with }} ({{ game.plan }}) &middot; {{ game.how }}</span>
-          <a class="play" href="{{ game.play | relative_url }}">Play</a>
-        </div>
-      </div>
-      {%- endfor %}
-    </div>
-  </div>
 </section>
 
 {%- comment -%}
@@ -257,7 +253,6 @@ extra_js:
 <section class="sec" id="pricing" aria-labelledby="price-h">
   <div class="sec-head center">
     <h2 id="price-h">Pricing</h2>
-    <p class="sec-lede">The editor is free. The plans are for hosted AI.</p>
   </div>
   <div class="plans">
     <div class="plan">
@@ -269,9 +264,7 @@ extra_js:
       <ul>
         <li>The full editor, no account needed</li>
         <li>Hosted AI, up to a limit</li>
-        <li>Bring your own API key</li>
       </ul>
-      <p class="fine">The editor works offline. The AI needs a connection.</p>
     </div>
     <div class="plan pick">
       <h3>Pro</h3>
@@ -306,31 +299,6 @@ extra_js:
       </ul>
     </div>
   </div>
-  <p class="plans-note">Accounts are invite-only during the alpha, and paid plans are not on sale yet.</p>
-</section>
-
-<section class="sec faq" id="questions" aria-labelledby="faq-h">
-  <h2 id="faq-h">Questions</h2>
-  <details>
-    <summary>Do I need an account?</summary>
-    <p>Not to download Aristotle or to use the editor. An account is only for hosted AI, and during the alpha accounts are invite-only. A key of your own works without one.</p>
-  </details>
-  <details>
-    <summary>Which AI models can I use?</summary>
-    <p>Free has most of the models that we host, from OpenAI, Anthropic, Google and others. Pro and Max will add the largest ones, including GPT-6.3 Astra. Or bring your own API key.</p>
-  </details>
-  <details>
-    <summary>Does it work offline?</summary>
-    <p>The editor does, always. The AI needs a connection.</p>
-  </details>
-  <details>
-    <summary>Does it make the art?</summary>
-    <p>It makes placeholders: simple shapes and colours, built in the editor, so the game runs from the start. With a ChatGPT sign-in it can also draw pictures: looks to choose from before it builds, and textures for effects. The finished art is yours.</p>
-  </details>
-  <details>
-    <summary>Can I export my game?</summary>
-    <p>Yes. Use Project &gt; Export in the editor. The first export downloads 1.4 GB of export templates.</p>
-  </details>
 </section>
 </main>
 
@@ -338,14 +306,12 @@ extra_js:
   <div class="foot-in">
     <div class="foot-brand">
       <svg aria-hidden="true"><use href="#mark"/></svg>
-      <p>A game engine with an AI that works inside the editor.</p>
     </div>
     <div>
       <h4>Aristotle</h4>
       <ul>
         <li><a href="{{ '/download' | relative_url }}">Download</a></li>
         <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#questions">Questions</a></li>
       </ul>
     </div>
     <div>

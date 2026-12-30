@@ -21,12 +21,12 @@
   align-items: start;
   grid-template-columns: minmax(0, 760px);
   justify-content: center;
-  grid-template-areas: "media" "ask" "ways" "pitch";
+  grid-template-areas: "stage" "ways" "pitch";
   row-gap: 22px;
 }
 .home-hero > * { min-width: 0; }
-.media { grid-area: media; }
-.ask   { grid-area: ask; }
+.stage { grid-area: stage; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 22px; }   /* the reel, then the composer */
+.glow  { display: none; }
 .ways  { grid-area: ways; margin-top: 10px; text-align: center; }   /* clear of the composer's glow */
 .pitch { grid-area: pitch; margin-top: 34px; text-align: center; }
 
@@ -207,25 +207,14 @@
 @keyframes home-bob { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
 
 /* ---- latest --------------------------------------------------------------- */
+/* The heading and the cards are those of the games, further down (Matthew, 12/29). */
 .latest { max-width: 1160px; margin: 0 auto; padding: 24px 32px 48px; }
-.latest h2 {
-  font-family: 'Libre Baskerville', Georgia, serif;
-  font-weight: 400; font-size: 28px; margin-bottom: 28px; color: var(--cream);
-}
-.news { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.news-card { text-decoration: none; display: block; }
-.news-card .thumb {
-  aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden;
-  background: var(--bg-section); margin-bottom: 16px;
-  display: grid; place-items: center;
-}
-.news-card .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-.news-card:hover .thumb img { transform: scale(1.03); }
-.news-card .thumb-mark { width: 64px; height: 64px; opacity: .55; color: var(--cream); }
-.news-card time { display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 4px; }
-.news-card .t { font-size: 19px; font-weight: 500; line-height: 1.35; color: var(--cream); }
-.news-card:hover .t { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--brown-light); }
-.news-card .d { font-size: 14.5px; color: var(--text-secondary); margin-top: 6px; }
+.card .thumb-mark { display: block; width: 64px; height: 100%; margin: 0 auto; opacity: .55; color: var(--cream); }
+.card .meta.news { display: block; padding: 16px 18px 20px; }
+.card time { display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 4px; }
+.card .news .ttl { display: block; line-height: 1.35; }
+.card:hover .news .ttl { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--brown-light); }
+.card .d { display: block; font-size: 14.5px; color: var(--text-secondary); margin-top: 6px; }
 .all-posts { margin-top: 32px; font-size: 14px; }
 .all-posts a { color: var(--text-secondary); }
 
@@ -278,7 +267,6 @@
   display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px;
 }
 .foot-brand svg { width: 34px; height: 34px; color: var(--cream); display: block; }
-.foot-brand p { margin-top: 12px; font-size: 14px; color: var(--text-dim); max-width: 30ch; }
 .foot h4 { font-size: 13px; font-weight: 600; color: var(--cream-muted); margin-bottom: 12px; }
 .foot ul { list-style: none; display: grid; gap: 8px; }
 .home .foot a { font-size: 14px; color: var(--text-secondary); text-decoration: none; }
@@ -300,8 +288,12 @@
   font-size: clamp(28px, 3vw, 40px); line-height: 1.15; letter-spacing: -0.01em;
   margin-bottom: 18px;
 }
-.point-text p { font-size: 18px; color: var(--text-secondary); max-width: 34ch; }
-.point-text p + p { margin-top: 14px; }
+.point-text .soon {
+  display: inline-block; vertical-align: middle; margin-left: 8px; padding: 5px 11px; border-radius: 999px;
+  border: 1px solid #3a3632; color: var(--cream-muted); white-space: nowrap;
+  font: 500 13px/1.2 'Inter', sans-serif; letter-spacing: 0;
+}
+.point-text p { font-size: 18px; color: var(--text-secondary); max-width: 44ch; text-wrap: pretty; }
 .point-img {
   aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden;
   background: var(--bg-section); position: relative;
@@ -315,28 +307,39 @@
 
 /* ---- sections below the points ------------------------------------------ */
 .sec { max-width: 1160px; margin: 0 auto; padding: 72px 32px; }
-.sec > h2, .sec-head h2 {
+.latest > h2, .sec > h2, .sec-head h2 {
   font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; color: var(--cream);
   font-size: clamp(28px, 3vw, 38px); letter-spacing: -0.01em; margin-bottom: 10px;
 }
-.sec-lede { font-size: 17px; color: var(--text-secondary); max-width: 60ch; margin-bottom: 32px; }
-.sec-head.center { text-align: center; }
-.sec-head.center .sec-lede { margin-left: auto; margin-right: auto; }
+.sec-head.center { text-align: center; margin-bottom: 36px; }
 
-/* the library */
-.shelf { margin-top: 28px; }
-.shelf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
-.shelf-head h3 { font-family: 'Libre Baskerville', Georgia, serif; font-weight: 400; font-size: 22px; color: var(--cream); }
-.shelf-head span { font-size: 13px; color: var(--text-dim); }
-.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.card { background: var(--bg-section); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
-.card .pic { aspect-ratio: 16 / 10; background: #1a1917; }
+/* the cards of Latest and of the library */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 28px; }
+.home .card { background: var(--bg-section); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; }
+.card .pic { display: block; aspect-ratio: 16 / 10; background: #1a1917; }
 .card .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.card .meta { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
-.card .ttl { font-weight: 500; font-size: 15.5px; color: var(--cream); }
-.card .cap { font-size: 12.5px; color: var(--text-dim); }
-.home .card .play { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--cream); text-decoration: none; align-self: flex-start; }
-.home .card .play:hover { text-decoration: underline; }
+.card .meta { padding: 14px 14px 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card .ttl { font-weight: 600; font-size: 17px; color: var(--cream); }
+.card .play {
+  flex: none; display: inline-flex; align-items: center; height: 38px; padding: 0 20px; border-radius: 8px;
+  background: #2b2825; color: var(--cream); font-size: 14px; font-weight: 600; transition: background .15s, color .15s;
+}
+.card:hover .play, .card:focus-visible .play { background: var(--cream); color: var(--bg-dark); }
+.card:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+/* one sentence and the way to the plans */
+.chance { max-width: 1160px; margin: 0 auto; padding: 120px 32px; text-align: center; }
+.chance h2 {
+  font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; color: var(--cream);
+  font-size: clamp(32px, 4vw, 60px); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance;
+}
+.chance p { font-size: 20px; color: var(--text-secondary); margin: 28px 0 32px; text-wrap: balance; }
+.home .to-plans {
+  display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border-radius: 8px;
+  background: var(--cream); color: var(--bg-dark); font-size: 15.5px; font-weight: 600; text-decoration: none;
+  transition: background .15s;
+}
+.home .to-plans:hover { background: #fffdf7; }
 
 /* pricing */
 .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
@@ -365,20 +368,6 @@
   border-left: 1.5px solid var(--cream-muted); border-bottom: 1.5px solid var(--cream-muted);
   transform: rotate(-45deg);
 }
-.plan .fine { margin-top: auto; padding-top: 20px; font-size: 12.5px; color: var(--text-dim); }
-.plans-note { margin-top: 18px; font-size: 13px; color: var(--text-dim); text-align: center; }
-
-/* questions */
-.faq details { max-width: 760px; border-bottom: 1px solid #1f1d1b; }
-.faq summary {
-  list-style: none; cursor: pointer; padding: 20px 0; font-size: 18px; font-weight: 500; color: var(--cream);
-  display: flex; justify-content: space-between; gap: 16px;
-}
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--text-dim); font-weight: 400; }
-.faq details[open] summary::after { content: "\2212"; }
-.faq details p { padding: 0 0 20px; font-size: 16px; color: var(--text-secondary); max-width: 62ch; }
-
 
 /* ---- narrow screens --------------------------------------------------- */
 @media (max-width: 1000px) {
@@ -395,15 +384,14 @@
   .foot-base { padding: 0 16px 32px; }
   .home-hero { grid-template-columns: minmax(0, 1fr); padding: 24px 16px 72px; }
   .pitch { margin-top: 24px; }
-  .pitch h1 .nw { white-space: normal; }
-  .latest { padding: 8px 16px 80px; }
-  .news { grid-template-columns: 1fr; gap: 36px; }
+  .latest { padding: 8px 16px 48px; }
   .points { padding: 16px 16px 40px; }
   .point, .point:nth-child(even) { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; }
   .point .point-text, .point:nth-child(even) .point-text { order: 2; }
   .point-text p { max-width: none; }
   .sec { padding: 48px 16px; }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .chance { padding: 72px 16px; }
+  .chance p { font-size: 18px; margin: 20px 0 26px; }
   .plans { grid-template-columns: 1fr; gap: 12px; }
   .plan .for, .plan .price { min-height: 0; }
 }
@@ -417,4 +405,72 @@
 @media (max-width: 520px) {
   .composer label { font-size: 15px; }
   .field input, .ghost { font-size: 15px; }
+}
+
+/* ---- a wide window (Matthew, 12/29) --------------------------------------- */
+/* The text and the two buttons at the left, the reel over two thirds at the
+   right with the composer on its lower edge. All sections, the top bar and the
+   footer share one left and one right edge. Under 1180px the two buttons and a
+   reel worth looking at do not fit beside each other: one column, as above. */
+@media (min-width: 1180px) {
+  .home { --edge: max(clamp(32px, 5.5vw, 110px), calc((100vw - 1720px) / 2)); }
+  .bar-in, .latest, .points, .sec, .foot-in, .foot-base { max-width: none; padding-left: var(--edge); padding-right: var(--edge); }
+
+  .home main { overflow-x: clip; }   /* the light goes past the right edge of the page */
+  .bar:not(.scrolled) { background: transparent; }
+  .bar-in { gap: 40px; }
+  .bar:not(.scrolled) .bar-mark, .bar:not(.scrolled) .bar-right { transform: none; }
+  .bar-right { margin-left: 0; flex: 1; }
+  .bar nav { margin-right: auto; }
+
+  /* The text and the buttons are one block, centred on the reel. */
+  .home-hero {
+    max-width: none; padding: 44px var(--edge) 84px;
+    grid-template-columns: clamp(432px, 32%, 560px) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas: ". stage" "pitch stage" "ways stage" "... stage";
+    column-gap: 52px; row-gap: 0;
+  }
+  .pitch, .ways { position: relative; z-index: 1; }   /* above the light */
+  .pitch { margin: 0; text-align: left; }
+  .pitch h1 { font-size: clamp(54px, 4vw, 76px); line-height: 1.06; }   /* "Dream Game" fills the column */
+  .pitch .sub { font-size: clamp(17px, 1.15vw, 20px); line-height: 1.55; text-wrap: pretty; }
+  .ways { margin: 32px 0 0; text-align: left; }
+  .get { justify-content: flex-start; gap: 10px; }
+  .download, .copy-prompt { height: 52px; font-size: 15.5px; }
+  .download { padding: 0 24px; }
+  .copy-prompt { min-width: 300px; padding: 0 16px; gap: 10px; }
+  .agents { gap: 5px; }
+  .agents svg { width: 17px; height: 17px; }
+
+  /* The light of the reel on the page around it: home.js draws the picture very
+     small on a canvas, and the blur makes it light. */
+  .stage { display: block; position: relative; align-self: center; }
+  .glow {
+    display: block; position: absolute; inset: -5% -4%; width: 108%; height: 110%;
+    filter: blur(64px) saturate(1.35); opacity: .6; pointer-events: none;
+  }
+  .home-hero ~ section { position: relative; }   /* above the light */
+
+  /* The composer and its replies lie on the reel; a click beside them reaches the reel. */
+  .ask {
+    position: absolute; inset: 0; padding: 20px; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .ask > * { pointer-events: auto; }
+  .composer {
+    background: rgba(13, 13, 13, .74); backdrop-filter: blur(14px);
+    border-color: rgba(243, 239, 230, .22); box-shadow: none;
+  }
+  .composer:focus-within { box-shadow: 0 0 28px rgba(255, 255, 255, .24); }
+  .ghost { color: rgba(243, 239, 230, .62); }
+  .thread {
+    background: rgba(13, 13, 13, .92); border-radius: 14px; padding: 18px;
+    max-height: calc(100% - 40px); overflow-y: auto;   /* the pause button stays free */
+    scrollbar-width: thin; scrollbar-color: #4a4640 transparent;
+  }
+  .pause { bottom: auto; top: 14px; }
+
+  /* The games fill the row, however many there are. */
+  .cards { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 }

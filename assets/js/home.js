@@ -68,6 +68,22 @@
   }
   function stopShow() { if (reel) reel.pause(); }
 
+  /* ---- the light of the reel on the page around it, in a wide window -------- */
+  // A copy of the picture, 32 x 18, ten times a second; home.css blurs it. Each
+  // copy is laid thinly over the last, so that a cut in the reel is a soft change.
+  var glow = $('glow'), light = glow && glow.getContext && glow.getContext('2d');
+  if (light && reel && window.matchMedia) {
+    var wide = window.matchMedia('(min-width: 1180px)');
+    var poster = new Image();
+    poster.onload = function () { light.drawImage(poster, 0, 0, 32, 18); };
+    poster.src = reel.poster;
+    setInterval(function () {
+      if (!wide.matches || document.hidden || reel.paused || reel.readyState < 2) return;
+      light.globalAlpha = 0.25;
+      light.drawImage(reel, 0, 0, 32, 18);
+    }, 100);
+  }
+
   /* ---- the composer's typed examples ------------------------------------- */
   var input = $('idea'), ghost = $('ghost'), send = $('send');
   var k = 0, pos = 0, dir = 1, typeTimer = null, typing = false;
@@ -124,6 +140,9 @@
   /* ---- the reply thread ---------------------------------------------------- */
   var idea = '';
 
+  // On the reel the thread has a limited height and scrolls: show its newest line.
+  function toNewest() { var t = $('thread'); t.scrollTop = t.scrollHeight; }
+
   // A reply arrives after a short beat, the way a chat answer does. The dots
   // sit where the reply will appear (just before `anchor`), and go when both
   // the beat and `waitFor` are done. Resolves with what `waitFor` resolved to.
@@ -131,6 +150,7 @@
     var dots = $('dots');
     $('thread').insertBefore(dots, $(anchor));
     dots.classList.remove('hidden');
+    toNewest();
     var beat = new Promise(function (r) { setTimeout(r, reduce ? 0 : 700); });
     return Promise.all([beat, waitFor || null]).then(function (out) {
       dots.classList.add('hidden');
@@ -178,7 +198,7 @@
       appearance: 'interaction-only',
       callback: function (t) { token = t; needsTick = false; broken = false; hideError(TICK); flushToken(); },
       'expired-callback': function () { token = ''; },
-      'before-interactive-callback': function () { needsTick = true; flushToken(); },
+      'before-interactive-callback': function () { needsTick = true; flushToken(); setTimeout(toNewest, 300); },
       'error-callback': function () { token = ''; broken = true; flushToken(); return true; }
     });
   }
@@ -207,6 +227,7 @@
   function showError(message) {
     errorLine.textContent = message;
     errorLine.classList.remove('hidden');
+    toNewest();
   }
   function hideError(onlyIf) {
     if (!onlyIf || errorLine.textContent === onlyIf) errorLine.classList.add('hidden');
@@ -251,6 +272,7 @@
       saveBtn.disabled = false;
       if (body && body.ok) {
         $('r2').classList.remove('hidden');
+        toNewest();
         return;
       }
       // Put the form back where it was, say what went wrong, keep the address.
