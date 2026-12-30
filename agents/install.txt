@@ -45,7 +45,7 @@ Run this in PowerShell. If you are not Claude Code, use `codex` or `antigravity`
 & "$env:LOCALAPPDATA\Aristotle\agent\Aristotle.exe" --connect-agent claude-code | Out-String
 ```
 
-It adds Aristotle to your user settings and answers `Connected`.
+It adds Aristotle to your user settings, reads them again, and answers `Connected`. That answer is the check. Go to step 3 without more checks.
 
 If it fails, or you are another agent, add the server yourself, for example with `claude mcp add --scope user` or `codex mcp add`. Add it for this user, not for one project:
 
@@ -55,11 +55,22 @@ If it fails, or you are another agent, add the server yourself, for example with
 
 ## 3. Tell the user to start a new chat
 
-Most agents load new tools only in a new chat. End with this message and nothing else. If the user already said what game they want, put that in the line to paste. If your agent also needs a restart, or a switch in its settings, say so in one more line.
+Most agents load new tools only in a new chat. End with the message below: the first line bold, and the line to paste in a code block of its own, so that the user can copy it with one click. Put your own name in place of `[Your name]`, for example Claude or Codex. Add no report.
 
-> Aristotle is installed. Start a new chat and paste this:
->
-> Make me a fun new game in Aristotle.
+- If the user already said what game they want, put it in the line to paste.
+- If your agent also needs a restart, or a switch in its settings, say so in one more line.
+
+````markdown
+**Aristotle is installed, and ready for you to start making games.**
+
+[Your name] needs to load Aristotle's tools in a new chat. Start one, and paste this:
+
+```text
+Please create a new project in Aristotle, and help me make a game.
+```
+
+Have fun!
+````
 
 In the new chat, `create_project` makes the game's project and opens it in Aristotle. The user needs no Aristotle account for this.
 
