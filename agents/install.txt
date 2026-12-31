@@ -74,4 +74,4 @@ Have fun!
 
 In the new chat, `create_project` makes the game's project and opens it in Aristotle. The user needs no Aristotle account for this.
 
-Projects use GDScript and `.tscn` scenes, in the format of Godot 4.
+Projects use GDScript in `.at` files and `.atscn` scenes, in the format of Godot 4.
