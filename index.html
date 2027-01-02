@@ -6,6 +6,7 @@ extra_css:
   - /assets/css/home.css
 extra_js:
   - /assets/js/home.js
+  - /assets/js/plan-waitlist.js
 ---
 {%- comment -%}
   The homepage, as locked with Matthew on 9/27 over a local mockup: the reel
@@ -248,7 +249,7 @@ extra_js:
 {%- comment -%}
   Pricing, shaped like ChatGPT's (Matthew, 9/27). The full model is not
   released, so the paid tiers show no price yet and cannot be bought: there
-  is no billing.
+  is no billing. Pro and Max have a waitlist in the card.
 {%- endcomment %}
 <section class="sec" id="pricing" aria-labelledby="price-h">
   <div class="sec-head center">
@@ -270,7 +271,7 @@ extra_js:
       <h3>Pro</h3>
       <p class="for">Best for making games with better models</p>
       <div class="price"><span class="word">Coming soon</span></div>
-      <span class="cta off">Not on sale yet</span>
+      {% include plan-waitlist.html plan="pro" %}
       <p class="incl">Everything in Free, and:</p>
       <ul>
         <li>The largest models, including GPT-6.3 Astra</li>
@@ -281,7 +282,7 @@ extra_js:
       <h3>Max</h3>
       <p class="for">Best for building every day</p>
       <div class="price"><span class="word">Coming soon</span></div>
-      <span class="cta off">Not on sale yet</span>
+      {% include plan-waitlist.html plan="max" %}
       <p class="incl">Everything in Pro, and:</p>
       <ul>
         <li>Much higher limits</li>

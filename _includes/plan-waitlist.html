@@ -1,0 +1,16 @@
+{%- comment -%}
+  The button of a paid plan. A click turns it into an email field in the same
+  place. Needs /assets/js/plan-waitlist.js. plan: "pro", "max" or "teams", the
+  words of the Worker (modules/ai/backend/worker/src/waitlist.js).
+{%- endcomment -%}
+<div class="join" data-plan="{{ include.plan }}">
+  <button class="cta" type="button">Join the waitlist</button>
+  <form novalidate hidden>
+    <input type="email" required autocomplete="email" placeholder="Your email" aria-label="Your email">
+    <button type="submit">Join</button>
+  </form>
+  <p class="form-error" role="alert" hidden></p>
+  <div class="ts"></div>
+  <p class="join-note" hidden>We email you about paid plans and news. <a href="{{ '/privacy/' | relative_url }}">Privacy</a></p>
+  <p class="join-done" role="status" tabindex="-1" hidden>You are on the list.</p>
+</div>

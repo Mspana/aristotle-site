@@ -362,7 +362,16 @@
   padding: 12px; border-radius: 999px; background: var(--cream); color: var(--bg-dark);
 }
 .home .plan .cta.quiet { background: transparent; color: var(--cream); border: 1px solid #3a3632; }
-.home .plan .cta.off { background: transparent; color: var(--text-dim); border: 1px solid #2a2724; font-weight: 500; cursor: default; }
+.join .cta { width: 100%; border: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
+.home .join [hidden] { display: none; }
+.join form { display: flex; padding: 4px; border: 1px solid #3a3632; border-radius: 999px; background: var(--bg-dark); }
+.join form:focus-within { border-color: var(--brown-light); }
+.join input { flex: 1; min-width: 0; padding: 0 4px 0 14px; border: 0; outline: 0; background: none; color: var(--cream); font: inherit; font-size: 15px; }
+.join form button { flex: none; padding: 8px 16px; border: 0; border-radius: 999px; background: var(--cream); color: var(--bg-dark); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.join form button:disabled { opacity: .5; cursor: default; }
+.join .form-error { margin-top: 10px; font-size: 14px; line-height: 1.45; color: #e08a8a; }
+.join-note { margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--text-secondary); }
+.join-done { padding: 12px 0; text-align: center; font-size: 15px; font-weight: 600; color: var(--cream); outline: 0; }
 .plan .incl { font-size: 14px; font-weight: 600; margin: 22px 0 10px; padding-bottom: 12px; border-bottom: 1px solid #221f1c; color: var(--cream); }
 .plan ul { list-style: none; display: grid; gap: 10px; }
 .plan li { font-size: 14px; color: var(--cream-muted); padding-left: 24px; position: relative; line-height: 1.45; }
@@ -397,6 +406,12 @@
   .chance p { font-size: 18px; margin: 20px 0 26px; }
   .plans { grid-template-columns: 1fr; gap: 12px; }
   .plan .for, .plan .price { min-height: 0; }
+  .join input { font-size: 16px; }   /* smaller, and an iPhone zooms in */
+}
+@media (min-width: 901px) and (max-width: 1100px) {   /* four narrow cards: the button goes below the field */
+  .join form { flex-wrap: wrap; border-radius: 22px; }
+  .join input { flex-basis: 100%; padding: 8px 12px; }
+  .join form button { flex: 1; }
 }
 @media (max-width: 360px) {
   .bar-in, .bar-right { gap: 12px; }
