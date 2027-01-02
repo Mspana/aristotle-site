@@ -65,13 +65,13 @@
   document.querySelectorAll('.join').forEach(function (root) {
     var open = root.querySelector('.cta'), form = root.querySelector('form');
     var input = form.querySelector('input'), send = form.querySelector('button');
-    var error = root.querySelector('.form-error'), small = root.querySelector('.join-note'), done = root.querySelector('.join-done');
+    var error = root.querySelector('.form-error'), done = root.querySelector('.join-done');
     function say(message) { error.textContent = message || ''; error.hidden = !message; }
     var check = botCheck(root.querySelector('.ts'), function () { if (error.textContent === TICK) say(''); });
 
     open.addEventListener('click', function () {
       open.hidden = true;
-      form.hidden = small.hidden = false;
+      form.hidden = false;
       input.focus({ preventScroll: true });
       check.render();
     });
@@ -94,7 +94,7 @@
       }).then(function (body) {
         send.disabled = false;
         if (!(body && body.ok)) { say((body && body.message) || FAILED); return; }
-        form.hidden = small.hidden = true;
+        form.hidden = true;
         done.hidden = false;
         done.focus({ preventScroll: true });
       });

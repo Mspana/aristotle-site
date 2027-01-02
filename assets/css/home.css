@@ -370,7 +370,6 @@
 .join form button { flex: none; padding: 8px 16px; border: 0; border-radius: 999px; background: var(--cream); color: var(--bg-dark); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 .join form button:disabled { opacity: .5; cursor: default; }
 .join .form-error { margin-top: 10px; font-size: 14px; line-height: 1.45; color: #e08a8a; }
-.join-note { margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--text-secondary); }
 .join-done { padding: 12px 0; text-align: center; font-size: 15px; font-weight: 600; color: var(--cream); outline: 0; }
 .plan .incl { font-size: 14px; font-weight: 600; margin: 22px 0 10px; padding-bottom: 12px; border-bottom: 1px solid #221f1c; color: var(--cream); }
 .plan ul { list-style: none; display: grid; gap: 10px; }
